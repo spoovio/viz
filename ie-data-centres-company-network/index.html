@@ -56,6 +56,11 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem, 1.05rem + 1v
 .track{position:relative;display:grid;grid-template-columns:minmax(110px,.55fr) repeat(3, minmax(0,1fr));gap:0 56px;height:400px}
 .swipe{display:none}
 .crumbs{display:none}
+@media (min-width:900px){
+  /* tall enough for all 28 direct subcontractors in one column (28px header + 28 rows of 30px) */
+  .track{height:878px}
+  .item{min-height:30px;padding:4px 10px;font-size:.9rem}
+}
 .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .wires path{fill:none;stroke:var(--rule);stroke-width:1}
 .wires path.on{stroke:var(--muted)}
@@ -79,13 +84,14 @@ button.item:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .item.sel .chev{border-color:var(--ink)}
 .item.hit{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .item.root{font-size:1rem}
+.item.root .nm{white-space:nowrap}
 .empty{color:var(--muted);font-size:.85rem;padding:6px 0;max-width:24ch}
 
 /* ---------- small screens: same chain, slides sideways ---------- */
 @media (max-width:899px){
   .nav{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
-  .track{width:max-content;grid-template-columns:max-content;grid-auto-columns:min(74vw, 300px);grid-auto-flow:column;gap:0 36px;height:360px}
+  .track{width:max-content;grid-template-columns:max-content;grid-auto-columns:min(74vw, 300px);grid-auto-flow:column;gap:0 36px;height:408px}
   .col{scroll-snap-align:start}
   .col[aria-hidden="true"]{display:none}
   .item{min-height:38px}
@@ -241,7 +247,7 @@ const RAW = ["Microsoft","client",[
     ["Mercury Engineering",["Kirby OSMF","Sören Thyr AB","TV Plumbing","Mesako","Reasuras","Brodeen","HMP","IPS","White Water","Qnis","Francks","Cystral Air","Lagan Energy","LIBERTY BISHOP","UAB BSW Engineering"]],
     ["Jones Engineering",["SW Ventilation & Insulation","GavleRor AB","Crystal Air Sweden AB","King Enviornmental Services Ltd","nVent","R.S White (White-water Treatment) Ltd","IPS COR Services","Darcy Products Ltd","Alderholmens Svets & service AB","Flaktgroup","JCI","Standard Control","Grundfos","Moveton AB","APEX GLOBAL","ASAFE GLOBAL","Euro Site Services","Silverback"]],
     ["Jones Sprinkler",["Ingnease AB","Silverback Staffing"]],
-    ["Taksäkerhetsmontörerna",["Altitudo","AG Ställning"]],
+    ["Taksäkerhets\u00ADmontörerna",["Altitudo","AG Ställning"]],
     ["Leonards",["Kearney Steel"]],
     ["Sigma",["Mercury Engineering"]],
     ["Sub-Zero",["Benbau"]],
@@ -286,7 +292,7 @@ function build(item, defType, parent, depth){
   return n;
 }
 const ROOT=build(RAW,"client",null,0);
-const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const norm=s=>s.replace(/\u00AD/g,"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const keyOf=s=>norm(s).replace(/[^a-z0-9]/g,"");
 const groups=new Map(); all.forEach(n=>{const k=keyOf(n.name); (groups.get(k)||groups.set(k,[]).get(k)).push(n);});
 const pathOf=n=>{const p=[];let a=n.parent;while(a){p.unshift(a);a=a.parent;}return p;};
