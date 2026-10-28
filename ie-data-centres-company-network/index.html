@@ -114,6 +114,8 @@ button.item:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 20px;font-size:.78rem;line-height:1.5;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
 footer .credits{display:flex;flex-direction:column}
+footer a.ie{display:block;line-height:0;border-radius:2px}
+footer a.ie:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 footer a{color:var(--ink);text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){ .col.enter{animation:none} }
 </style>
@@ -146,7 +148,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
       <span>Source: Lorem ipsum</span>
       <span>Visual created by <a href="https://spoovio.com/" target="_blank" rel="noopener">Spoovio</a></span>
     </div>
-    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" fill="currentColor" role="img" aria-label="Investigate Europe">
+    <a class="ie" href="https://www.investigate-europe.eu/" target="_blank" rel="noopener" aria-label="Investigate Europe"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" fill="currentColor" aria-hidden="true">
 
 
 
@@ -231,7 +233,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
 
 
 </svg>
-
+</a>
   </footer>
 </div>
 
@@ -479,6 +481,25 @@ res.addEventListener("keydown",e=>{
 document.addEventListener("click",e=>{ if(!e.target.closest(".search")) res.hidden=true; });
 
 render();
+
+/* embed: tell the page that holds this chart how tall it is */
+(function(){
+  if(window.parent===window) return;
+  const wrap=document.querySelector(".wrap");
+  let last=0, t=0;
+  function send(force){
+    const h=Math.ceil(wrap.offsetTop+wrap.offsetHeight);
+    if(!force && Math.abs(h-last)<2) return;
+    last=h;
+    try{ window.parent.postMessage({type:"spoovio-viz-height", height:h}, "*"); }catch(e){}
+  }
+  const soon=()=>{ clearTimeout(t); t=setTimeout(()=>send(false),60); };
+  new ResizeObserver(soon).observe(wrap);
+  window.addEventListener("load",()=>send(true));
+  document.fonts && document.fonts.ready.then(()=>send(true));
+  window.addEventListener("message",e=>{ if(e.data && e.data.type==="spoovio-viz-ping") send(true); });
+  send(true);
+})();
 </script>
 
 </body>
