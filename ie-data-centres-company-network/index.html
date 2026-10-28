@@ -93,7 +93,7 @@ button.item:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .nav::-webkit-scrollbar{display:none}
   .track{width:max-content;grid-template-columns:max-content;grid-auto-columns:min(74vw, 300px);grid-auto-flow:column;gap:0 36px;height:408px}
   .col{scroll-snap-align:start}
-  .col[aria-hidden="true"]{display:none}
+  .col[aria-hidden="true"],.col.placeholder{display:none}
   .item{min-height:38px}
   .swipe{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:.8rem;color:var(--muted)}
   .item.root{padding-right:12px}
@@ -123,7 +123,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
 <div class="wrap">
   <header>
     <div>
-      <h1>Stackbo-Structured Org chart of supply chain</h1>
+      <h1>Chain of command: Inside the construction of a Microsoft data centre project</h1>
       <p class="meta" id="meta"></p>
       <ul class="legend" id="legend"></ul>
       <p class="swipe">Swipe sideways to follow the chain <span aria-hidden="true">→</span></p>
@@ -274,7 +274,7 @@ const RAW = ["Microsoft","client",[
 
 const TIERS={
   client:{one:"Client",many:"Client",c:"var(--client)"},
-  ofci:{one:"OFCI vendor",many:"OFCI vendors",c:"var(--ofci)"},
+  ofci:{one:"Vendor",many:"Vendors",c:"var(--ofci)"},
   gc:{one:"General contractor",many:"General contractors",c:"var(--gc)"},
   sub:{one:"Direct subcontractor",many:"Direct subcontractors",c:"var(--sub)"},
   chain:{one:"Supply chain",many:"Supply chain",c:"var(--chain)"}
@@ -299,7 +299,7 @@ const pathOf=n=>{const p=[];let a=n.parent;while(a){p.unshift(a);a=a.parent;}ret
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* header meta + legend */
-document.getElementById("meta").textContent=`${groups.size} companies across four tiers below Microsoft. Select a company to see who works under it.`;
+document.getElementById("meta").textContent="More than 150 contractors are involved in Microsoft\u2019s multi-billion euro data centre development in G\u00e4vle, Sweden.";
 document.getElementById("legend").innerHTML=["ofci","gc","sub","chain"].map(t=>{
   const c=all.filter(n=>n.type===t).length;
   return `<li><span class="dot" style="--c:${TIERS[t].c}"></span>${TIERS[t].many} <span>${c}</span></li>`;
@@ -335,7 +335,7 @@ function render(focusId){
   for(let i=0;i<cols;i++){
     const lv=L[i];
     if(!lv){
-      html+= i===L.length ? `<section class="col"><div class="head">&nbsp;</div><p class="empty">${L.length===2?"Select a company to see its subcontractors and suppliers.":"Select a company with a number to see who works under it."}</p></section>` : `<section class="col" aria-hidden="true"></section>`;
+      html+= i===L.length ? `<section class="col placeholder"><div class="head">&nbsp;</div><p class="empty">${L.length===2?"Select a company to see its subcontractors and suppliers.":"Select a company with a number to see who works under it."}</p></section>` : `<section class="col" aria-hidden="true"></section>`;
       continue;
     }
     const s=sel[i], isLast=i===L.length-1;
