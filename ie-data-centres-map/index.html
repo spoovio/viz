@@ -313,7 +313,6 @@
   .info-logo{
     display:inline-block;
     margin-top:8px;
-    opacity:.3;
     line-height:0;
   }
   .info-logo img{ width:96px; display:block; }
@@ -1646,7 +1645,7 @@ noticeX.addEventListener('click', hideToast);
 /* ============================================================
    INITIAL VIEW + RESET (whole Europe)
 ============================================================ */
-var EUROPE_BOUNDS = L.latLngBounds([34, -11], [61, 32]);
+var EUROPE_BOUNDS = L.latLngBounds([34, -11], [70.5, 32]);
 
 function applyStartView() {
   map.fitBounds(EUROPE_BOUNDS, {
