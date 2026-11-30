@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,7 +104,7 @@
   button:focus-visible,
   input:focus-visible,
   select:focus-visible{
-    outline:2px solid #fff;
+    outline:2px solid #0a0a0a;
     outline-offset:-2px;
   }
 
@@ -146,46 +145,47 @@
   #search{
     width:190px;
     padding:8px 12px;
-    background:var(--glass);
-    border:1px solid var(--line);
-    color:var(--text);
+    background:#ececec;
+    border:1px solid #ececec;
+    color:#0a0a0a;
     font-family:inherit;
     font-size:13px;
     font-weight:300;
   }
-  #search::placeholder{ color:var(--muted); }
+  #search::placeholder{ color:#6b6b6b; }
   #country{
-    padding:8px 14px;
-    background:var(--glass);
-    border:1px solid var(--line);
-    color:var(--text);
+    padding:8px 30px 8px 14px;
+    background:#ececec;
+    border:1px solid #ececec;
+    color:#0a0a0a;
     font-family:inherit;
     font-size:13px;
     font-weight:300;
     min-width:130px;
+    cursor:pointer;
   }
-  #country option{ background:#0a0a0a; color:#ececec; }
+  #country option{ background:#ececec; color:#0a0a0a; }
   #top-btn{
     padding:8px 14px;
-    background:var(--glass);
-    border:1px solid var(--line);
-    color:var(--text);
+    background:#ececec;
+    border:1px solid #ececec;
+    color:#0a0a0a;
     font-family:inherit;
     font-size:13px;
     font-weight:300;
     cursor:pointer;
   }
   @media (hover:hover){
-    #top-btn:hover{ background:#1a1a1a; }
+    #top-btn:hover{ background:#dcdcdc; }
   }
   #clear{
     display:none;
     width:30px;
     height:30px;
     border-radius:50%;
-    background:var(--glass);
-    border:1px solid var(--line);
-    color:var(--muted);
+    background:#ececec;
+    border:1px solid #ececec;
+    color:#6b6b6b;
     font-size:14px;
     line-height:1;
     cursor:pointer;
@@ -193,7 +193,7 @@
   }
   #clear.on{ display:flex; align-items:center; justify-content:center; }
   @media (hover:hover){
-    #clear:hover{ background:#1a1a1a; color:#ececec; }
+    #clear:hover{ background:#dcdcdc; color:#0a0a0a; }
   }
 
   /* ---------- rankings popover ---------- */
@@ -253,6 +253,30 @@
     padding:14px 16px;
     max-width:330px;
   }
+  #info-toggle{
+    position:absolute;
+    top:8px;
+    right:8px;
+    width:26px;
+    height:26px;
+    background:#ececec;
+    border:0;
+    color:#0a0a0a;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+  }
+  @media (hover:hover){
+    #info-toggle:hover{ background:#dcdcdc; }
+  }
+  #info-toggle svg{ transition:transform .15s ease; display:block; }
+  #info.collapsed{ padding:6px 7px; max-width:none; }
+  #info.collapsed #stats,
+  #info.collapsed #legend,
+  #info.collapsed footer{ display:none; }
+  #info.collapsed #info-toggle svg{ transform:rotate(-90deg); }
   #stats{ display:flex; gap:28px; margin-bottom:10px; }
   #stats .stat .num{
     font-size:22px;
@@ -439,6 +463,11 @@
 </div>
 
 <aside id="info">
+  <button id="info-toggle" aria-label="Collapse info" aria-expanded="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M6 9l6 6 6-6"/>
+    </svg>
+  </button>
   <div id="stats">
     <div class="stat">
       <div class="num" id="stat-sites">0</div>
@@ -1710,6 +1739,15 @@ clearBtn.addEventListener('click', function () {
 });
 searchInput.addEventListener('input', applyFilters);
 countrySel.addEventListener('change', applyFilters);
+
+/* info box collapse / expand */
+var infoEl = el('info');
+var infoToggle = el('info-toggle');
+infoToggle.addEventListener('click', function () {
+  var collapsed = infoEl.classList.toggle('collapsed');
+  infoToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  infoToggle.setAttribute('aria-label', collapsed ? 'Expand info' : 'Collapse info');
+});
 
 /* ============================================================
    LEGEND
