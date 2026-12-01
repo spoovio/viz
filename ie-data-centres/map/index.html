@@ -137,23 +137,54 @@
     position:fixed;
     top:16px;
     right:18px;
-    z-index:950;
+    z-index:990;
     display:flex;
     align-items:center;
     gap:8px;
   }
+  #searchwrap{ position:relative; display:flex; align-items:center; order:1; }
   #search{
-    width:190px;
-    padding:8px 12px;
+    display:none;
+    width:210px;
+    height:35px;
+    padding:0 12px;
     background:#ececec;
     border:1px solid #ececec;
+    border-right:1px solid #cfcfcf;
     color:#0a0a0a;
     font-family:inherit;
     font-size:13px;
     font-weight:300;
+    border-radius:0;
+    -webkit-appearance:none; appearance:none;
   }
   #search::placeholder{ color:#6b6b6b; }
+  #search::-webkit-search-cancel-button{ display:none; }
+  #searchwrap.open #search{ display:block; }
+  .ibtn{
+    width:35px; height:35px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    background:#ececec; border:1px solid #ececec; color:#0a0a0a;
+    cursor:pointer; padding:0;
+  }
+  .ibtn svg{ display:block; }
+  @media (hover:hover){ .ibtn:hover{ background:#dcdcdc; } }
+  #light-btn{ order:6; }
+  #light-btn[aria-pressed="true"]{ background:#0a0a0a; color:#ececec; border-color:#ececec; }
+  #light-btn[aria-pressed="true"] .bulb{ fill:currentColor; }
+  @media (hover:hover){ #light-btn[aria-pressed="true"]:hover{ background:#1a1a1a; } }
+  #sugg{
+    display:none; position:absolute; top:calc(100% + 6px); right:0; width:320px; max-width:calc(100vw - 28px);
+    max-height:55vh; overflow:auto; background:#0a0a0a; border:1px solid var(--line); padding:4px 0; z-index:990;
+  }
+  #sugg.on{ display:block; }
+  #sugg .sg-h{ padding:8px 12px 3px; font-size:10px; letter-spacing:1px; color:var(--muted); }
+  #sugg .sg-i{ display:block; width:100%; text-align:left; background:none; border:0; color:var(--text); font-family:inherit; font-size:13px; font-weight:300; padding:7px 12px; cursor:pointer; }
+  #sugg .sg-i small{ display:block; color:var(--muted); font-size:11px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #sugg .sg-i:hover, #sugg .sg-i.act{ background:#1a1a1a; }
+  #sugg .sg-e{ padding:8px 12px; font-size:12px; color:var(--muted); }
   #country{
+    order:2;
     -webkit-appearance:none;
     appearance:none;
     padding:8px 34px 8px 14px;
@@ -168,6 +199,7 @@
   }
   #country option{ background:#ececec; color:#0a0a0a; }
   #top-btn{
+    order:4;
     padding:8px 14px;
     background:#ececec;
     border:1px solid #ececec;
@@ -181,6 +213,7 @@
     #top-btn:hover{ background:#dcdcdc; }
   }
   #clear{
+    order:5;
     display:none;
     width:30px;
     height:30px;
@@ -359,6 +392,7 @@
 
   /* ---------- water stress layer ---------- */
   #water-btn{
+    order:3;
     padding:8px 14px;
     background:#ececec;
     border:1px solid #ececec;
@@ -467,9 +501,15 @@
       flex-wrap:wrap;
       gap:6px;
     }
-    #search{ flex:1 1 calc(50% - 6px); width:auto; min-width:0; }
-    #country{ flex:1 1 calc(50% - 6px); min-width:0; max-width:none; }
-    #top-btn, #water-btn{ flex:1 1 calc(50% - 20px); }
+    #searchwrap{ order:1; }
+    #searchwrap.open{ flex:1 1 100%; order:0; }
+    #search{ flex:1 1 auto; width:auto; min-width:0; }
+    #country{ order:2; flex:1 1 140px; min-width:0; max-width:none; }
+    #light-btn{ order:3; }
+    #water-btn{ order:4; flex:1 1 calc(50% - 20px); }
+    #top-btn{ order:5; flex:1 1 calc(50% - 20px); }
+    #clear{ order:6; }
+    #sugg{ left:0; right:0; width:auto; max-width:none; }
     #water-legend .wl-rows{ grid-template-columns:1fr 1fr; column-gap:12px; }
     #clear{ flex:none; }
     #top-pop{
@@ -512,12 +552,21 @@
 </header>
 
 <div id="controls">
-  <input id="search" type="search" placeholder="Search name or owner" autocomplete="off" spellcheck="false">
+  <div id="searchwrap">
+    <input id="search" type="search" placeholder="Search a place, country, site or owner" autocomplete="off" spellcheck="false" aria-label="Search">
+    <button id="search-btn" class="ibtn" type="button" aria-label="Search" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </button>
+    <div id="sugg" role="listbox"></div>
+  </div>
   <select id="country" aria-label="Country">
     <option value="">All countries</option>
   </select>
   <button id="water-btn" aria-pressed="false" aria-controls="water-legend">Water stress</button>
   <button id="top-btn" aria-expanded="false" aria-controls="top-pop">Rankings</button>
+  <button id="light-btn" class="ibtn" type="button" aria-pressed="true" aria-label="Toggle lights" title="Lights on / off">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bulb" d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2V16h5v0c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg>
+  </button>
   <button id="clear" aria-label="Clear filters">x</button>
 </div>
 
@@ -1751,18 +1800,18 @@ function buildCountrySelect() {
   }
 }
 
+var searchOwner = '';
 function filterActive() {
-  return !!(searchInput.value.trim() || countrySel.value);
+  return !!(searchOwner || countrySel.value);
 }
 
 function applyFilters() {
-  var q = searchInput.value.trim().toLowerCase();
   var c = countrySel.value;
   visible = [];
   for (var i = 0; i < sites.length; i++) {
     var s = sites[i];
     if (c && s.country !== c) continue;
-    if (q && s.name.toLowerCase().indexOf(q) === -1 && s.owner.toLowerCase().indexOf(q) === -1) continue;
+    if (searchOwner && s.owner !== searchOwner) continue;
     visible.push(s);
   }
   visibleStamp++;
@@ -1804,11 +1853,182 @@ function updateStats() {
 
 clearBtn.addEventListener('click', function () {
   searchInput.value = '';
+  searchOwner = '';
   countrySel.value = '';
+  hideSugg();
   applyFilters();
 });
-searchInput.addEventListener('input', applyFilters);
-countrySel.addEventListener('change', applyFilters);
+countrySel.addEventListener('change', function () { searchOwner = ''; if (!countrySel.value) searchInput.value = ''; applyFilters(); });
+
+/* ============================================================
+   SEARCH - icon opens the bar; sites, owners, countries + places (geocoder)
+============================================================ */
+var searchWrap = el('searchwrap'), searchBtn = el('search-btn'), sugg = el('sugg');
+var suggItems = [], suggAct = -1, placeItems = [], placeSeq = 0, placeTimer = null, placeAbort = null, pendingEnter = false;
+
+function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function hideSugg() { sugg.classList.remove('on'); suggAct = -1; }
+function openSearch() {
+  searchWrap.classList.add('open');
+  searchBtn.setAttribute('aria-expanded', 'true');
+  searchInput.focus();
+}
+function closeSearch() {
+  searchWrap.classList.remove('open');
+  searchBtn.setAttribute('aria-expanded', 'false');
+  hideSugg();
+}
+searchBtn.addEventListener('click', function (e) {
+  e.stopPropagation();
+  if (searchWrap.classList.contains('open')) closeSearch(); else openSearch();
+});
+document.addEventListener('click', function (e) { if (!searchWrap.contains(e.target)) hideSugg(); });
+
+function localMatches(q) {
+  var nq = norm(q), out = [], i, k;
+  var cMap = {}, oMap = {};
+  for (i = 0; i < sites.length; i++) {
+    cMap[sites[i].country] = (cMap[sites[i].country] || 0) + 1;
+    oMap[sites[i].owner] = (oMap[sites[i].owner] || 0) + 1;
+  }
+  function pick(map, kind, label) {
+    var names = Object.keys(map).filter(function (n) { return n && norm(n).indexOf(nq) !== -1; });
+    names.sort(function (a, b) {
+      var sa = norm(a).indexOf(nq) === 0 ? 0 : 1, sb = norm(b).indexOf(nq) === 0 ? 0 : 1;
+      return sa - sb || map[b] - map[a];
+    });
+    for (k = 0; k < Math.min(3, names.length); k++)
+      out.push({ kind: kind, group: label, label: names[k], sub: map[names[k]] + (map[names[k]] === 1 ? ' site' : ' sites'), value: names[k] });
+  }
+  pick(cMap, 'country', 'COUNTRIES');
+  var ss = sites.filter(function (x) { return norm(x.name).indexOf(nq) !== -1; })
+    .sort(function (a, b) { return b.emissions - a.emissions; }).slice(0, 5);
+  for (i = 0; i < ss.length; i++)
+    out.push({ kind: 'site', group: 'SITES', label: ss[i].name, sub: ss[i].owner + ' - ' + ss[i].country, site: ss[i] });
+  pick(oMap, 'owner', 'OWNERS');
+  return out;
+}
+
+function renderSugg(q, loadingPlaces) {
+  var local = localMatches(q);
+  var order = { COUNTRIES: 0, PLACES: 1, SITES: 2, OWNERS: 3 };
+  suggItems = local.concat(placeItems).map(function (x, n) { return [x, n]; })
+    .sort(function (a, b) { return (order[a[0].group] - order[b[0].group]) || (a[1] - b[1]); })
+    .map(function (x) { return x[0]; });
+  var html = '', last = '';
+  for (var i = 0; i < suggItems.length; i++) {
+    var it = suggItems[i];
+    if (it.group !== last) { html += '<div class="sg-h">' + it.group + '</div>'; last = it.group; }
+    html += '<button type="button" class="sg-i' + (i === suggAct ? ' act' : '') + '" data-i="' + i + '">' +
+      escapeHtml(it.label) + '<small>' + escapeHtml(it.sub) + '</small></button>';
+  }
+  if (!suggItems.length) html = '<div class="sg-e">' + (loadingPlaces ? 'Searching...' : 'No results') + '</div>';
+  sugg.innerHTML = html;
+  sugg.classList.add('on');
+}
+
+function fetchPlaces(q) {
+  if (placeAbort) { try { placeAbort.abort(); } catch (e) {} }
+  var seq = ++placeSeq;
+  var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  placeAbort = ctl;
+  var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=en' +
+    '&viewbox=-25,72,45,33&bounded=1&q=' + encodeURIComponent(q);
+  fetch(url, ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) {
+      if (seq !== placeSeq) return;
+      placeItems = (rows || []).map(function (r) {
+        var parts = String(r.display_name || '').split(', ');
+        return { kind: 'place', group: 'PLACES', label: r.name || parts[0], sub: parts.slice(1).join(', '),
+          lat: +r.lat, lon: +r.lon, bbox: r.boundingbox ? r.boundingbox.map(Number) : null };
+      });
+      if (searchInput.value.trim() === q) {
+        renderSugg(q, false);
+        if (pendingEnter) { pendingEnter = false; if (suggItems.length) choose(suggItems[0]); }
+      }
+    })
+    .catch(function () {
+      if (seq !== placeSeq) return;
+      if (searchInput.value.trim() === q) {
+        renderSugg(q, false);
+        if (pendingEnter) { pendingEnter = false; if (suggItems.length) choose(suggItems[0]); }
+      }
+    });
+}
+
+searchInput.addEventListener('input', function () {
+  var q = searchInput.value.trim();
+  placeItems = []; suggAct = -1; pendingEnter = false;
+  if (placeTimer) { clearTimeout(placeTimer); placeTimer = null; }
+  if (q.length < 2) {
+    hideSugg();
+    if (!q && (searchOwner || countrySel.value)) { searchOwner = ''; countrySel.value = ''; applyFilters(); }
+    return;
+  }
+  renderSugg(q, q.length >= 3);
+  if (q.length >= 3) placeTimer = setTimeout(function () { fetchPlaces(q); }, 400);
+});
+searchInput.addEventListener('focus', function () {
+  var q = searchInput.value.trim();
+  if (q.length >= 2 && !filterActive()) renderSugg(q, false);
+});
+searchInput.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!suggItems.length) return;
+    e.preventDefault();
+    suggAct = (suggAct + (e.key === 'ArrowDown' ? 1 : -1) + suggItems.length) % suggItems.length;
+    renderSugg(searchInput.value.trim(), false);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (suggAct >= 0 && suggItems[suggAct]) { choose(suggItems[suggAct]); return; }
+    var q = searchInput.value.trim();
+    if (q.length < 2) return;
+    if (suggItems.length) { choose(suggItems[0]); return; }
+    if (placeTimer) { clearTimeout(placeTimer); placeTimer = null; }
+    pendingEnter = true; fetchPlaces(q);
+  } else if (e.key === 'Escape') {
+    if (sugg.classList.contains('on')) hideSugg(); else closeSearch();
+  }
+});
+sugg.addEventListener('mousedown', function (e) { e.preventDefault(); });
+sugg.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.sg-i') : null;
+  if (b) choose(suggItems[+b.getAttribute('data-i')]);
+});
+
+function choose(it) {
+  if (!it) return;
+  hideSugg();
+  searchInput.value = it.label;
+  if (it.kind === 'country') {
+    searchOwner = ''; countrySel.value = it.value; applyFilters();
+  } else if (it.kind === 'owner') {
+    searchOwner = it.value; countrySel.value = ''; applyFilters();
+  } else {
+    if (filterActive()) { searchOwner = ''; countrySel.value = ''; applyFilters(); }
+    if (it.kind === 'site') {
+      var s = it.site;
+      map.flyTo([s.lat, s.lon], 10, { duration: 0 });
+      pinnedSite = s;
+      openSitePopup(s);
+    } else if (it.bbox && it.bbox.length === 4) {
+      map.fitBounds([[it.bbox[0], it.bbox[2]], [it.bbox[1], it.bbox[3]]],
+        { paddingTopLeft: [40, isMobile() ? 180 : 100], paddingBottomRight: [40, 100], maxZoom: 11, animate: false });
+    } else {
+      map.setView([it.lat, it.lon], 9, { animate: false });
+    }
+  }
+  searchInput.blur();
+}
+
+/* lights on / off */
+var lightsOn = true;
+var lightBtn = el('light-btn');
+lightBtn.addEventListener('click', function () {
+  lightsOn = !lightsOn;
+  lightBtn.setAttribute('aria-pressed', lightsOn ? 'true' : 'false');
+});
 
 /* info box collapse / expand */
 var infoEl = el('info');
@@ -1971,6 +2191,16 @@ function drawFrame() {
     var s = visible[j];
     var p = map.latLngToContainerPoint([s.lat, s.lon]);
     if (p.x < -30 || p.y < -30 || p.x > size2.x + 30 || p.y > size2.y + 30) continue;
+    if (!lightsOn) {
+      ledCtx.fillStyle = 'rgba(255,244,214,0.9)';
+      ledCtx.strokeStyle = 'rgba(0,0,0,0.6)';
+      ledCtx.lineWidth = 1;
+      ledCtx.beginPath();
+      ledCtx.arc(p.x, p.y, s.r, 0, Math.PI * 2);
+      ledCtx.fill();
+      ledCtx.stroke();
+      continue;
+    }
     var lvl;
     if (REDUCED) {
       lvl = 0.8;
