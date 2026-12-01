@@ -391,6 +391,12 @@
     background:#ececec;
     border-radius:2px;
   }
+  .pop-bar-lbl{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+    margin-bottom:7px;
+  }
   .pop-rank{
     border-top:1px solid var(--line);
     margin-top:8px;
@@ -1616,7 +1622,8 @@ var visible = [];          /* filtered subset of sites */
 var visibleStamp = 0;
 var emSorted = [];
 var P5 = 0, P50 = 0, P95 = 1;
-var maxEmissions = 0;
+var totalEmissionsAll = 0;
+var countryTotals = {};
 var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var el = function (id) { return document.getElementById(id); };
@@ -1976,14 +1983,25 @@ map.on('popupclose', function () {
   if (!openingPopup) pinnedSite = null;
 });
 
+function fmtShare(v) {
+  if (v >= 1) return v.toFixed(1) + '%';
+  if (v >= 0.01) return v.toFixed(2) + '%';
+  return 'under 0.01%';
+}
+
 function popupHtml(s) {
-  var pct = maxEmissions > 0 ? Math.max(1.5, Math.round(s.emissions / maxEmissions * 1000) / 10) : 0;
+  var share = totalEmissionsAll > 0 ? s.emissions / totalEmissionsAll * 100 : 0;
+  var cEm = countryTotals[s.country] || 0;
+  var cShare = cEm > 0 ? s.emissions / cEm * 100 : 0;
   return (
     '<div class="pop-name">' + escapeHtml(s.name) + '</div>' +
     '<div class="pop-row"><span class="pop-l">Owner</span><span>' + escapeHtml(s.owner) + '</span></div>' +
     '<div class="pop-row"><span class="pop-l">Country</span><span>' + escapeHtml(s.country) + '</span></div>' +
     '<div class="pop-row"><span class="pop-l">Emissions</span><span>' + fmtInt(s.emissions) + ' tCO2e</span></div>' +
-    '<div class="pop-bar"><div class="pop-bar-fill" style="width:' + pct + '%"></div></div>' +
+    '<div class="pop-bar"><div class="pop-bar-fill" style="width:' + Math.max(1.5, cShare) + '%"></div></div>' +
+    '<div class="pop-bar-lbl">' + fmtShare(cShare) + ' of ' + escapeHtml(s.country) + '&rsquo;s total emissions</div>' +
+    '<div class="pop-bar"><div class="pop-bar-fill" style="width:' + Math.max(1.5, share) + '%"></div></div>' +
+    '<div class="pop-bar-lbl">' + fmtShare(share) + ' of total emissions</div>' +
     '<div class="pop-rank">Rank ' + s.rank + ' of ' + sites.length + ' by emissions</div>'
   );
 }
@@ -2047,7 +2065,13 @@ function loadSites(csvText, isFallback) {
   buildCountrySelect();
   var byEm = sites.slice().sort(function (a, b) { return b.emissions - a.emissions; });
   for (var q = 0; q < byEm.length; q++) byEm[q].rank = q + 1;
-  maxEmissions = byEm.length ? byEm[0].emissions : 0;
+  totalEmissionsAll = 0;
+  countryTotals = {};
+  for (var q2 = 0; q2 < sites.length; q2++) {
+    totalEmissionsAll += sites[q2].emissions;
+    var cn = sites[q2].country;
+    countryTotals[cn] = (countryTotals[cn] || 0) + sites[q2].emissions;
+  }
   seedLeds();
   visible = sites.slice();
   visibleStamp++;
