@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blackout Series - Top 10 operators</title>
+<style>
+  :root{ --bg:#000; --text:#ececec; --muted:#8b8b8b; --line:#262626; --glass:rgba(10,10,10,.78);
+         --active:#fff4d6; --planned:#ffb040; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--bg); color:var(--text); font-family:-apple-system,Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif; font-weight:300; }
+  body{ min-height:100dvh; display:flex; flex-direction:column; }
+  button{ font-family:inherit; }
+
+  /* header */
+  #top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:16px 18px 0; flex-wrap:wrap; max-width:1180px; width:100%; margin:0 auto; }
+  #brand{ display:flex; gap:10px; align-items:center; }
+  #brand img{ width:36px; height:36px; display:block; }
+  #brand h1{ font-size:22px; font-weight:500; letter-spacing:.2px; line-height:1.1; }
+  #brand p{ font-size:13px; color:var(--muted); }
+  #controls{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .seg{ display:flex; gap:0; }
+  .seg button{ padding:8px 14px; background:#ececec; border:1px solid #ececec; color:#0a0a0a; font-size:13px; font-weight:300; cursor:pointer; white-space:nowrap; }
+  .seg button + button{ border-left-color:#bdbdbd; }
+  .seg button[aria-pressed="true"]{ background:#0a0a0a; color:#ececec; border-color:#ececec; font-weight:500; }
+  @media (hover:hover){
+    .seg button:hover{ background:#dcdcdc; }
+    .seg button[aria-pressed="true"]:hover{ background:#1a1a1a; }
+  }
+  button:focus-visible, .row:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+
+  /* summary */
+  #summary{ display:flex; gap:36px; align-items:flex-end; flex-wrap:wrap; padding:26px 18px 6px; max-width:1180px; width:100%; margin:0 auto; }
+  .stat .num{ font-size:26px; font-weight:500; letter-spacing:.2px; display:flex; align-items:baseline; gap:8px; }
+  .stat .num small{ font-size:12px; color:var(--muted); font-weight:300; }
+  .stat .lbl{ font-size:11px; color:var(--muted); letter-spacing:.8px; text-transform:uppercase; display:flex; align-items:center; gap:7px; margin-top:2px; }
+  .dot{ width:10px; height:10px; border-radius:50%; display:inline-block; flex:none; }
+  .dot.active{ background:var(--active); } .dot.planned{ background:var(--planned); }
+  #note{ flex:1 1 260px; font-size:12px; color:var(--muted); line-height:1.5; max-width:460px; }
+
+  /* chart */
+  #chart{ width:100%; max-width:1180px; margin:0 auto; padding:8px 18px 28px; flex:1 0 auto; }
+  .ghead{ display:flex; align-items:center; gap:10px; margin:26px 0 8px; padding-bottom:8px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .ghead h2{ font-size:13px; font-weight:500; letter-spacing:1px; text-transform:uppercase; }
+  .ghead .gsum{ margin-left:auto; font-size:12px; color:var(--muted); }
+  .row{ display:grid; grid-template-columns:minmax(210px,34%) 1fr; align-items:center; gap:14px; padding:7px 6px; border-bottom:1px solid #121212; cursor:pointer; }
+  .row .lab{ display:flex; gap:10px; align-items:baseline; min-width:0; }
+  .row .rk{ color:var(--muted); width:18px; flex:none; font-size:12px; font-variant-numeric:tabular-nums; }
+  .row .nm{ font-size:13px; line-height:1.3; display:block; overflow-wrap:anywhere; }
+  .row .sub{ font-size:11px; color:var(--muted); display:block; margin-top:1px; }
+  .row .bar{ display:flex; align-items:center; gap:10px; min-width:0; }
+  .row .fill{ height:14px; flex:none; min-width:2px; width:calc(var(--w) * 1%); }
+  .row .fill.active{ background:var(--active); } .row .fill.planned{ background:var(--planned); }
+  .row .val{ font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .row .val em{ font-style:normal; color:var(--muted); }
+  .row .det{ grid-column:1 / -1; font-size:12px; color:var(--muted); line-height:1.7; padding:4px 0 6px 28px; display:none; }
+  .row .det b{ color:var(--text); font-weight:500; }
+  .row.open .det{ display:block; }
+  .chart.has-hover .row{ opacity:.35; }
+  .chart.has-hover .row.hl{ opacity:1; }
+
+
+  /* side by side on every screen size: active left, planned right */
+  .chart.two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:36px; align-items:start; }
+  .chart.two .row{ grid-template-columns:1fr; gap:5px; padding:9px 4px; }
+  .chart.two .row .fill{ width:calc(var(--w) * .72%); }
+  .chart.two .row .det{ padding-left:28px; }
+  @media (max-width:1000px){
+    .chart.two{ column-gap:22px; }
+    .chart.two .row .val em{ display:none; }
+    .chart.two .ghead .gsum{ margin-left:0; flex-basis:100%; }
+  }
+
+  /* tooltip (desktop hover) */
+  #tip{ position:fixed; z-index:50; display:none; pointer-events:none; background:#0a0a0a; border:1px solid var(--line); padding:10px 12px; font-size:12px; line-height:1.6; max-width:300px; }
+  #tip .t{ font-weight:500; font-size:13px; margin-bottom:4px; }
+  #tip .r{ display:flex; justify-content:space-between; gap:18px; } #tip .r span:first-child{ color:var(--muted); }
+
+  /* footer */
+  footer{ padding:16px 0 24px; border-top:1px solid var(--line); font-size:10px; color:var(--muted); line-height:1.6; }
+  footer .in{ max-width:1180px; margin:0 auto; padding:0 18px; display:flex; justify-content:space-between; align-items:flex-end; gap:18px; }
+  footer .ft{ min-width:0; }
+  footer a{ color:inherit; text-decoration:underline; }
+  footer a:hover{ color:var(--text); }
+  footer img{ width:96px; display:block; }
+  footer .in > a{ flex:none; line-height:0; }
+
+  @media (max-width:700px){
+    #top{ padding:12px 14px 0; }
+    #brand h1{ font-size:18px; } #brand p{ font-size:12px; }
+    #controls{ width:100%; justify-content:stretch; }
+    .seg{ width:100%; } .seg button{ flex:1 1 0; padding:9px 6px; }
+    #summary{ padding:20px 14px 4px; gap:22px; }
+    .stat .num{ font-size:22px; }
+    #chart{ padding:4px 14px 24px; }
+    .row{ grid-template-columns:1fr; gap:5px; padding:9px 2px; }
+    .row .det{ padding-left:28px; }
+    .row .fill{ width:calc(var(--w) * .7%); }
+    .row .val em{ display:none; }
+    footer{ padding:14px 0 22px; }
+    footer .in{ padding:0 14px; } footer img{ width:76px; }
+    .chart.two{ column-gap:14px; }
+    .chart.two .ghead{ margin:20px 0 6px; gap:7px; }
+    .chart.two .ghead h2{ font-size:10.5px; letter-spacing:.4px; }
+    .chart.two .ghead .gsum{ font-size:10px; }
+    .chart.two .row{ padding:8px 0; gap:4px; }
+    .chart.two .row .lab{ gap:6px; }
+    .chart.two .row .rk{ width:14px; font-size:10px; }
+    .chart.two .row .nm{ font-size:12px; }
+    .chart.two .row .sub{ font-size:10px; }
+    .chart.two .row .fill{ width:calc(var(--w) * .5%); height:12px; }
+    .chart.two .row .bar{ gap:6px; }
+    .chart.two .row .val{ font-size:11px; }
+    .chart.two .row .det{ padding-left:20px; font-size:11px; }
+  }
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="brand">
+    <img src="logo.png" alt="" onerror="this.remove()">
+    <div><h1>Blackout Series</h1><p>Top 10 operators: active vs planned sites</p></div>
+  </div>
+  <div id="controls">
+    <div class="seg" id="view" role="group" aria-label="Show sites">
+      <button type="button" data-v="both" aria-pressed="true">Active + planned</button>
+      <button type="button" data-v="active" aria-pressed="false">Active</button>
+      <button type="button" data-v="planned" aria-pressed="false">Planned</button>
+    </div>
+  </div>
+</header>
+<section id="summary" aria-live="polite"></section>
+<main id="chart" class="chart" aria-label="Top 10 operators"></main>
+<div id="tip" role="tooltip"></div>
+<footer><div class="in">
+  <div class="ft">Source: Lorem Ipsum<br>
+  Capacity in MW. Active = operational data centres, planned = announced data centres. Each group is ranked separately.<br>
+  Design and build by <a href="https://spoovio.com">Spoovio</a> - The data visualisation was coded in part with the assistance of an AI tool.</div>
+  <a href="https://www.investigate-europe.eu" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="Investigate Europe"></a>
+</div></footer>
+<script>
+'use strict';
+var DATA = {"active": [{"title": "Google", "sub": "10 data centres", "v": 1177.65, "link": "Google", "rows": [["Operator", "Google"], ["Data centres", "10"], ["Total capacity", "1,177.65 MW"], ["Average per site", "117.8 MW"]]}, {"title": "Microsoft", "sub": "37 data centres", "v": 1157.66, "link": "Microsoft", "rows": [["Operator", "Microsoft"], ["Data centres", "37"], ["Total capacity", "1,157.66 MW"], ["Average per site", "31.3 MW"]]}, {"title": "Amazon", "sub": "36 data centres", "v": 1084.2, "link": "Amazon", "rows": [["Operator", "Amazon"], ["Data centres", "36"], ["Total capacity", "1,084.2 MW"], ["Average per site", "30.1 MW"]]}, {"title": "Digital Realty", "sub": "108 data centres", "v": 1073.31, "link": "Digital Realty", "rows": [["Operator", "Digital Realty"], ["Data centres", "108"], ["Total capacity", "1,073.31 MW"], ["Average per site", "9.9 MW"]]}, {"title": "Equinix", "sub": "92 data centres", "v": 747.27, "link": "Equinix", "rows": [["Operator", "Equinix"], ["Data centres", "92"], ["Total capacity", "747.27 MW"], ["Average per site", "8.1 MW"]]}, {"title": "Meta", "sub": "7 data centres", "v": 573.47, "link": "Meta", "rows": [["Operator", "Meta"], ["Data centres", "7"], ["Total capacity", "573.47 MW"], ["Average per site", "81.9 MW"]]}, {"title": "Vantage", "sub": "14 data centres", "v": 467.74, "link": "Vantage", "rows": [["Operator", "Vantage"], ["Data centres", "14"], ["Total capacity", "467.74 MW"], ["Average per site", "33.4 MW"]]}, {"title": "NTT", "sub": "20 data centres", "v": 393, "link": "NTT", "rows": [["Operator", "NTT"], ["Data centres", "20"], ["Total capacity", "393 MW"], ["Average per site", "19.6 MW"]]}, {"title": "Data4", "sub": "34 data centres", "v": 249.67, "link": "Data4", "rows": [["Operator", "Data4"], ["Data centres", "34"], ["Total capacity", "249.67 MW"], ["Average per site", "7.3 MW"]]}, {"title": "STACK Infrastructure", "sub": "21 data centres", "v": 234.51, "link": "STACK Infrastructure", "rows": [["Operator", "STACK Infrastructure"], ["Data centres", "21"], ["Total capacity", "234.51 MW"], ["Average per site", "11.2 MW"]]}], "planned": [{"title": "Google", "sub": "17 data centres", "v": 5205.33, "link": "Google", "rows": [["Operator", "Google"], ["Data centres", "17"], ["Total capacity", "5,205.33 MW"], ["Average per site", "306.2 MW"]]}, {"title": "SoftBank", "sub": "3 data centres", "v": 2700, "link": "SoftBank", "rows": [["Operator", "SoftBank"], ["Data centres", "3"], ["Total capacity", "2,700 MW"], ["Average per site", "900.0 MW"]]}, {"title": "Microsoft", "sub": "26 data centres", "v": 2626.8, "link": "Microsoft", "rows": [["Operator", "Microsoft"], ["Data centres", "26"], ["Total capacity", "2,626.8 MW"], ["Average per site", "101.0 MW"]]}, {"title": "Apatura", "sub": "8 data centres", "v": 2600, "link": "Apatura", "rows": [["Operator", "Apatura"], ["Data centres", "8"], ["Total capacity", "2,600 MW"], ["Average per site", "325.0 MW"]]}, {"title": "Data4", "sub": "12 data centres", "v": 2523.3, "link": "Data4", "rows": [["Operator", "Data4"], ["Data centres", "12"], ["Total capacity", "2,523.3 MW"], ["Average per site", "210.3 MW"]]}, {"title": "EdgeConneX", "sub": "11 data centres", "v": 2366.86, "link": "EdgeConneX", "rows": [["Operator", "EdgeConneX"], ["Data centres", "11"], ["Total capacity", "2,366.86 MW"], ["Average per site", "215.2 MW"]]}, {"title": "Nscale", "sub": "10 data centres", "v": 2069.6, "link": "Nscale", "rows": [["Operator", "Nscale"], ["Data centres", "10"], ["Total capacity", "2,069.6 MW"], ["Average per site", "207.0 MW"]]}, {"title": "atNorth", "sub": "8 data centres", "v": 2066, "link": "atNorth", "rows": [["Operator", "atNorth"], ["Data centres", "8"], ["Total capacity", "2,066 MW"], ["Average per site", "258.2 MW"]]}, {"title": "Argyll Infrastructure Holdings (AIH)", "sub": "1 data centre", "v": 2000, "link": "Argyll Infrastructure Holdings (AIH)", "rows": [["Operator", "Argyll Infrastructure Holdings (AIH)"], ["Data centres", "1"], ["Total capacity", "2,000 MW"], ["Average per site", "2,000.0 MW"]]}, {"title": "Amazon", "sub": "14 data centres", "v": 1647.99, "link": "Amazon", "rows": [["Operator", "Amazon"], ["Data centres", "14"], ["Total capacity", "1,647.99 MW"], ["Average per site", "117.7 MW"]]}]};
+var UNIT_SHORT = "MW";
+var SUM_LABEL = "Top 10 total:";
+var NOTE_BOTH = "Total capacity in MW. Planned capacity of the top ten is about <b>{r}&times;</b> the active capacity of the top ten. Hover an operator to see it in both groups. Click a bar for details.";
+var NOTE_ONE = "Total capacity (MW) and number of data centres per operator. Click a bar for details.";
+var LINK_ALL = true;
+var SHORT = false;
+
+var nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+function fmt(n){ return nf.format(n); }
+function fmtShort(n){
+  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K';
+  return String(Math.round(n));
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var GROUP_LABEL = { active: 'Active sites', planned: 'Planned sites' };
+var view = 'both';
+var openKey = null;
+var chart = document.getElementById('chart');
+var tip = document.getElementById('tip');
+
+function groups(){ return view === 'both' ? ['active','planned'] : [view]; }
+function sum(g){ return DATA[g].reduce(function(a, d){ return a + d.v; }, 0); }
+
+function renderSummary(){
+  var gs = groups(), html = '';
+  gs.forEach(function(g){
+    html += '<div class="stat"><div class="num">' + (SHORT ? fmtShort(sum(g)) : fmt(Math.round(sum(g)))) + '<small>' + UNIT_SHORT + '</small></div>' +
+            '<div class="lbl"><span class="dot ' + g + '"></span>' + GROUP_LABEL[g] + ' - top 10 total</div></div>';
+  });
+  var note = '';
+  if (view === 'both') {
+    var r = sum('planned') / sum('active');
+    note = NOTE_BOTH.replace('{r}', r.toFixed(1));
+  } else { note = NOTE_ONE; }
+  html += '<div id="note">' + note + '</div>';
+  document.getElementById('summary').innerHTML = html;
+}
+
+function tipHtml(d, g){ return '<div class="t">' + esc(d.title) + '</div>' + d.rows.map(function(r){
+  return '<div class="r"><span>' + r[0] + '</span><span>' + esc(r[1]) + '</span></div>'; }).join('') +
+  '<div class="r"><span>Status</span><span>' + (g === 'active' ? 'Active' : 'Planned') + '</span></div>'; }
+
+function detHtml(d, g){ return d.rows.map(function(r){ return r[0] + ': <b>' + esc(r[1]) + '</b>'; }).join(' &nbsp;|&nbsp; ') +
+  ' &nbsp;|&nbsp; Status: <b>' + (g === 'active' ? 'Active' : 'Planned') + '</b>'; }
+
+function render(){
+  var gs = groups(), max = 0;
+  gs.forEach(function(g){ DATA[g].forEach(function(d){ if (d.v > max) max = d.v; }); });
+  var html = '';
+  gs.forEach(function(g){
+    html += '<section><div class="ghead"><span class="dot ' + g + '"></span><h2>' + GROUP_LABEL[g] + ' &middot; top 10</h2>' +
+            '<span class="gsum">' + SUM_LABEL + ' ' + fmt(Math.round(sum(g) * 100) / 100) + ' ' + UNIT_SHORT + '</span></div>';
+    DATA[g].forEach(function(d, i){
+      var w = Math.max(0.5, d.v / max * 84), key = g + '|' + i;
+      html += '<div class="row' + (openKey === key ? ' open' : '') + '" role="button" tabindex="0" aria-expanded="' + (openKey === key) + '"' +
+        ' data-g="' + g + '" data-i="' + i + '" data-k="' + esc(d.link) + '" data-key="' + key + '">' +
+        '<div class="lab"><span class="rk">' + (i + 1) + '</span><span><span class="nm">' + esc(d.title) + '</span><span class="sub">' + esc(d.sub) + '</span></span></div>' +
+        '<div class="bar"><div class="fill ' + g + '" style="--w:' + w + '"></div><span class="val">' + fmt(d.v) + ' <em>' + UNIT_SHORT + '</em></span></div>' +
+        '<div class="det">' + detHtml(d, g) + '</div></div>';
+    });
+    html += '</section>';
+  });
+  chart.innerHTML = html;
+  chart.classList.toggle('two', view === 'both');
+  renderSummary();
+  Array.prototype.forEach.call(document.querySelectorAll('#view button'), function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === view));
+  });
+}
+
+document.getElementById('view').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  view = b.getAttribute('data-v'); openKey = null; hideTip(); render();
+});
+
+function rowData(row){ return DATA[row.getAttribute('data-g')][+row.getAttribute('data-i')]; }
+function hideTip(){ tip.style.display = 'none'; chart.classList.remove('has-hover');
+  Array.prototype.forEach.call(chart.querySelectorAll('.hl'), function(r){ r.classList.remove('hl'); }); }
+
+chart.addEventListener('click', function(e){
+  var row = e.target.closest('.row'); if (!row) return;
+  var key = row.getAttribute('data-key');
+  openKey = (openKey === key) ? null : key;
+  row.classList.toggle('open', openKey === key);
+  row.setAttribute('aria-expanded', String(openKey === key));
+  Array.prototype.forEach.call(chart.querySelectorAll('.row.open'), function(r){
+    if (r !== row) { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); }
+  });
+  hideTip();
+});
+chart.addEventListener('keydown', function(e){
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var row = e.target.closest('.row'); if (!row) return;
+  e.preventDefault(); row.click();
+});
+
+var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+if (canHover) {
+  chart.addEventListener('mousemove', function(e){
+    var row = e.target.closest('.row');
+    if (!row) { hideTip(); return; }
+    var d = rowData(row), g = row.getAttribute('data-g');
+    tip.innerHTML = tipHtml(d, g);
+    tip.style.display = 'block';
+    var x = e.clientX + 16, y = e.clientY + 16;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    if (x + w > window.innerWidth - 8) x = e.clientX - w - 16;
+    if (y + h > window.innerHeight - 8) y = e.clientY - h - 16;
+    tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+    chart.classList.add('has-hover');
+    var k = row.getAttribute('data-k');
+    Array.prototype.forEach.call(chart.querySelectorAll('.row'), function(r){
+      r.classList.toggle('hl', r === row || (LINK_ALL && r.getAttribute('data-k') === k));
+    });
+  });
+  chart.addEventListener('mouseleave', hideTip);
+}
+render();
+
+</script>
+</body>
+</html>
