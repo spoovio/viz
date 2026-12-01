@@ -274,10 +274,20 @@
     #info-toggle:hover{ background:#dcdcdc; }
   }
   #info-toggle svg{ transition:transform .15s ease; display:block; }
-  #info.collapsed{ padding:6px 7px; max-width:none; }
+  #info.collapsed{
+    padding:0;
+    max-width:none;
+    right:auto;
+    background:transparent;
+    border-color:transparent;
+  }
   #info.collapsed #stats,
   #info.collapsed #legend,
   #info.collapsed footer{ display:none; }
+  #info.collapsed #info-toggle{
+    position:static;
+    display:inline-flex;
+  }
   #info.collapsed #info-toggle svg{ transform:rotate(-90deg); }
   #stats{ display:flex; gap:28px; margin-bottom:10px; }
   #stats .stat .num{
@@ -417,7 +427,7 @@
     }
     #info{
       left:14px;
-      right:14px;
+      right:70px;
       bottom:96px;
       max-width:none;
       padding:10px 12px;
