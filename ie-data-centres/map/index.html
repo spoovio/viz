@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blackout Series - Data centres of Europe</title>
+<title>Emission Critical: New data centres could generate 116 million tonnes of greenhouse gas emissions</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
@@ -117,17 +117,21 @@
     pointer-events:none;
     display:flex;
     gap:10px;
-    align-items:center;
+    align-items:flex-start;
+    max-width:calc(100vw - 640px);
+    min-width:300px;
   }
   #brand img{ width:36px; height:36px; display:block; }
   #brand h1{
-    font-size:22px;
-    font-weight:500;
-    letter-spacing:.2px;
-    line-height:1.1;
+    font-size:21px;
+    font-weight:600;
+    letter-spacing:.1px;
+    line-height:1.2;
+    margin-bottom:6px;
   }
   #brand p{
     font-size:13px;
+    line-height:1.45;
     color:var(--muted);
     font-weight:300;
   }
@@ -491,9 +495,9 @@
   @media (max-width:1000px){
     .veil.top { height: 170px; }
     .veil.bottom { height: 230px; }
-    #brand{ top:12px; left:14px; }
-    #brand h1{ font-size:18px; }
-    #brand p{ font-size:12px; }
+    #brand{ top:12px; left:14px; right:14px; max-width:none; min-width:0; }
+    #brand h1{ font-size:16px; margin-bottom:4px; }
+    #brand p{ font-size:11.5px; line-height:1.4; }
     #controls{
       top:58px;
       left:14px;
@@ -546,8 +550,8 @@
 <header id="brand">
   <img src="logo.png" alt="" onerror="this.remove()">
   <div>
-    <h1>Blackout Series</h1>
-    <p>Data centres of Europe</p>
+    <h1>Emission Critical: New data centres could generate 116 million tonnes of greenhouse gas emissions</h1>
+    <p>If hundreds of planned data centre projects are built at full capacity across Europe, greenhouse gas emissions could jump eightfold to over 130 million tonnes of CO2 equivalent per year (tCO2e).</p>
   </div>
 </header>
 
@@ -604,7 +608,7 @@
   </div>
   <div id="water-legend" role="group" aria-label="Water stress legend"></div>
   <footer>
-    Source: Lorem Ipsum<br>
+    Source: Investigate Europe, Data for Good, Hubblo<br>
     Water stress layer: WRI Aqueduct 4.0 (baseline annual, 2023).<br>
     Design and build by <a href="https://spoovio.com">Spoovio</a> - The data visualisation was coded in part with the assistance of an AI tool.<br>
     <a class="info-logo" href="https://www.investigate-europe.eu" target="_blank" rel="noopener">
@@ -1765,9 +1769,27 @@ noticeX.addEventListener('click', hideToast);
 ============================================================ */
 var EUROPE_BOUNDS = L.latLngBounds([34, -11], [70.5, 32]);
 
+/* header height is dynamic now that the title is long */
+function topInset() {
+  var b = document.getElementById('brand').getBoundingClientRect().bottom;
+  var c = document.getElementById('controls').getBoundingClientRect().bottom;
+  return Math.ceil(Math.max(isMobile() ? Math.max(b, c) : b, 76) + 16);
+}
+function layoutHeader() {
+  var brand = document.getElementById('brand'), ctl = document.getElementById('controls');
+  if (isMobile()) ctl.style.top = Math.ceil(brand.getBoundingClientRect().bottom + 8) + 'px';
+  else ctl.style.top = '';
+  var vt = document.querySelector('.veil.top');
+  if (vt) vt.style.height = (topInset() + 40) + 'px';
+  var nt = document.getElementById('notice');
+  if (nt && isMobile()) nt.style.top = (topInset() + 8) + 'px'; else if (nt) nt.style.top = '';
+}
+window.addEventListener('resize', layoutHeader);
+layoutHeader();
+
 function applyStartView() {
   map.fitBounds(EUROPE_BOUNDS, {
-    paddingTopLeft: [24, isMobile() ? 160 : 90],
+    paddingTopLeft: [24, topInset()],
     paddingBottomRight: [24, isMobile() ? 150 : 120],
     maxZoom: SETTINGS.P95_ZOOM_CAP,
     animate: false
@@ -2014,7 +2036,7 @@ function choose(it) {
       openSitePopup(s);
     } else if (it.bbox && it.bbox.length === 4) {
       map.fitBounds([[it.bbox[0], it.bbox[2]], [it.bbox[1], it.bbox[3]]],
-        { paddingTopLeft: [40, isMobile() ? 180 : 100], paddingBottomRight: [40, 100], maxZoom: 11, animate: false });
+        { paddingTopLeft: [40, topInset() + 20], paddingBottomRight: [40, 100], maxZoom: 11, animate: false });
     } else {
       map.setView([it.lat, it.lon], 9, { animate: false });
     }
@@ -2398,13 +2420,13 @@ var WATER_DATA = {"type":"FeatureCollection","features":[{"type":"Feature","prop
 
 (function () {
   var CATS = [
-    { c: 0, color: '#1fa2d6', label: 'Low',            range: '<10%'   },
-    { c: 1, color: '#6fcf97', label: 'Low - medium',   range: '10-20%' },
-    { c: 2, color: '#f2c94c', label: 'Medium - high',  range: '20-40%' },
-    { c: 3, color: '#f2994a', label: 'High',           range: '40-80%' },
-    { c: 4, color: '#e5484d', label: 'Extremely high', range: '>80%'   }
+    { c: 0, color: '#fdd0c4', label: 'Low',            range: '<10%'   },
+    { c: 1, color: '#fa9d83', label: 'Low - medium',   range: '10-20%' },
+    { c: 2, color: '#ef5f46', label: 'Medium - high',  range: '20-40%' },
+    { c: 3, color: '#c4161c', label: 'High',           range: '40-80%' },
+    { c: 4, color: '#7d0a14', label: 'Extremely high', range: '>80%'   }
   ];
-  var FILL_OPACITY = 0.42;
+  var FILL_OPACITY = 0.55;
 
   var btn = document.getElementById('water-btn');
   var legend = document.getElementById('water-legend');
