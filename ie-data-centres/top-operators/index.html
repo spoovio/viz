@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blackout Series - Top 5 operators</title>
+<title>Power Play: Microsoft and Google facilities have largest data centre capacities across Europe</title>
 <style>
   :root{ --bg:#000; --text:#ececec; --muted:#8b8b8b; --line:#262626; --glass:rgba(10,10,10,.78);
          --active:#fff4d6; --planned:#ffb040; }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html,body{ background:var(--bg); color:var(--text); font-family:-apple-system,Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif; font-weight:300; }
-  body{ min-height:100dvh; display:flex; flex-direction:column; }
+  body{ display:block; }
   button{ font-family:inherit; }
 
   /* header */
   #top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:16px 18px 0; flex-wrap:wrap; max-width:1180px; width:100%; margin:0 auto; }
-  #brand{ display:flex; gap:10px; align-items:center; }
+  #brand{ display:flex; gap:10px; align-items:flex-start; max-width:820px; }
   #brand img{ width:36px; height:36px; display:block; }
-  #brand h1{ font-size:22px; font-weight:500; letter-spacing:.2px; line-height:1.1; }
-  #brand p{ font-size:13px; color:var(--muted); }
+  #brand h1{ font-size:24px; font-weight:600; letter-spacing:.1px; line-height:1.2; margin-bottom:8px; }
+  #brand p{ font-size:14px; line-height:1.45; color:var(--muted); }
   #controls{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
   .seg{ display:flex; gap:0; }
   .seg button{ padding:8px 14px; background:#ececec; border:1px solid #ececec; color:#0a0a0a; font-size:13px; font-weight:300; cursor:pointer; white-space:nowrap; }
@@ -39,7 +39,7 @@
   #note{ flex:1 1 260px; font-size:12px; color:var(--muted); line-height:1.5; max-width:460px; }
 
   /* chart */
-  #chart{ width:100%; max-width:1180px; margin:0 auto; padding:8px 18px 28px; flex:1 0 auto; }
+  #chart{ width:100%; max-width:1180px; margin:0 auto; padding:8px 18px 20px; }
   .ghead{ display:flex; align-items:center; gap:10px; margin:26px 0 8px; padding-bottom:8px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
   .ghead h2{ font-size:13px; font-weight:500; letter-spacing:1px; text-transform:uppercase; }
   .ghead .gsum{ margin-left:auto; font-size:12px; color:var(--muted); }
@@ -87,7 +87,7 @@
 
   @media (max-width:700px){
     #top{ padding:12px 14px 0; }
-    #brand h1{ font-size:18px; } #brand p{ font-size:12px; }
+    #brand h1{ font-size:19px; } #brand p{ font-size:13px; }
     #controls{ width:100%; justify-content:stretch; }
     .seg{ width:100%; } .seg button{ flex:1 1 0; padding:9px 6px; }
     #summary{ padding:20px 14px 4px; gap:22px; }
@@ -119,21 +119,20 @@
 <header id="top">
   <div id="brand">
     <img src="logo.png" alt="" onerror="this.remove()">
-    <div><h1>Blackout Series</h1><p>Top 5 operators: active vs planned sites</p></div>
+    <div><h1>Power Play: Microsoft and Google facilities have largest data centre capacities across Europe</h1><p>The five data centre operators throughout the continent with the largest estimated power capacity across their active facilities, in megawatts (MW).</p></div>
   </div>
 </header>
-<section id="summary" aria-live="polite"></section>
-<main id="chart" class="chart" aria-label="Top 5 operators"></main>
+<main id="chart" class="chart" aria-label="Power Play: Microsoft and Google facilities have largest data centre capacities across Europe"></main>
 <div id="tip" role="tooltip"></div>
 <footer><div class="in">
-  <div class="ft">Source: Lorem Ipsum<br>
-  Capacity in MW. Active = operational data centres, planned = announced data centres. Each group is ranked separately.<br>
+  <div class="ft">Source: Investigate Europe, Data for Good, Hubblo<br>
+  Capacity in MW, active (operational) data centres.<br>
   Design and build by <a href="https://spoovio.com">Spoovio</a> - The data visualisation was coded in part with the assistance of an AI tool.</div>
   <a href="https://www.investigate-europe.eu" target="_blank" rel="noopener"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVsAAACeCAYAAACcnaleAAABgWlDQ1BzUkdCIElFQzYxOTY2LTIuMQAAKJF1kctLQkEUh7+0MHoZ1CKihUS1yjADqU2QEhZIhBn02uj1Fahd7jVC2gZthYKoTa9F/QW1DVoHQVEE0TpaFrUpuZ2rghJ5hjPnm9/MOcycAUsopaT1ehekM1kt6Pc6FhaXHLY3bLTTRjfOsKKrE7OzAWra1wN1ZrxzmrVqn/vXmqMxXYG6RuFxRdWywlPCgY2savKucKeSDEeFz4UHNbmg8L2pR0r8anKixD8ma6GgDyztwo5EFUeqWElqaWF5OX3p1LpSvo/5kpZYZn5OYq94DzpB/HhxMM0kPjwMMyazByduhmRFjXxXMX+GNclVZFbJobFKgiRZBkVdl+oxiXHRYzJS5Mz+/+2rHh9xl6q3eKHhxTA++sG2A4W8YXwfG0bhBKzPcJWp5K8dwein6PmK1ncI9i24uK5okT243IauJzWshYuSVdwSj8P7GbQuQsctNC2Xelbe5/QRQpvyVTewfwADct6+8gtuQmfp8oit1QAAAAlwSFlzAAALEwAACxMBAJqcGAAAHZFJREFUeJzt3XeYZFWZx/Hv2xOYSBoGUDLDgJIkuQoMSaKBJMu4BIH1AVeCIAK6LKwYMC4uSUQUFEFQUBBQybBEBREkKkFglCBhmGFggMm//eM9NV19+57qqu7q6u6a9/M89TDcuvfcU9Xd7z333HPeAyGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgihC+trAZI2AH4MjOt7dUIf3W9mBw10JUII3Q3v7YGSDNgDuACY0LQahb54baArEEIo16tgmwLtZniLdvmm1iiEENpQRy+P2wO4hQi0IYRQl4ZatpI6gC2B84Fl+qVGIYTQhhpt2e4GXAus0A91CSGEtlVXyza1aHcGfgos3a81CiGENlRvN8J2wOVEoA0hhF6p2Y0gySTtCfySCLQhhNBrPbVs3w9cDIxvQV1CCKFtlbZsU4v248D1RKANIYQ+69ayTRMW/gWfGbZsy2sUQghtqKxluzdwIxFoQwihaRa3bNPwrm2BHxEPw0IIoamquxE+ClxC9NGGGiQtBWxOY7MPHzOzSJIziElaGVgHeDfwLmAscKOZ/WlAK9ZGhqcW7YeBC4lAG3o2CtgHWBNYD9ggs9/TwGPAy8DpREayQUvSMODnwPaFt/YHNmx5hdrUcOBD+BcdgTb0yMxmAceli/QBwEWZXX8IfNfMFrascqG3lgVWKdm+XKsr0s468JlhEWhDQ8xsEbCgxi4LI9AOGWOBMSXbY0GAJuogrl4htKV091GPuelV9GITqzMopTkFvU0125Ber9QQQhicJE0EjgTmA1+v45B30qvor82s12Aj6d3A0cBLwBn9fb4ItiG0CUnj8KRRPwBWxYdx1mM28CVgJ0D4Q82Xgfv6oZoDTtIy+Oirs/Alvb7VivNGsA1hiJM0HNgLOAHPZ9LQQq6p//3K9GpbkkbgIyyOATahCQveNiKCbQhD30F4K7YlfY9D2EnAKQN18vjhhDD0jSX+lusxoKMromUbBkzqY1wdWAOfILEp8AMz+0PJvqsDnwE+AjwLPAn81Mz+kt5fE3hvnad+xsyeKDnHWHzKetFrZvbHkv0Nn221Bb5k1AeBF4DHgYeB35rZzHoqlL6L9+HdAFsBK+EPrV7BH+Dcjfeh/tPMVE+ZjZK0LP6zWANYP70+ZWa1hvhVjl0an+CySar/RsDzwN+B/wPuMrOXCsdMAm4AhgGHmtktNcq3VJ8d8K6AcfhEmRnpPDcA95jZjAY+cp+k2ZTvxT/vHvh45Sfxn/+dZnZn8YDQPu5o1S9a+t3Zr0Zdjsscs5qkIyXdIOlVSbMlza86bmrJMXtIeknSosI5Zkr6UNpnM0k/S2XOz7wekXSOpK0zdVtG0smSfiXpeUmzJP1c0t4l+y4t6TJJt0o6VtLZkqZX1W2hpBcl7VjH9zhF0suS/ixpvVT2cpI+luqgVP9Zks5Ix3xa0rT0mpH5Gcyu2qf6tVoqwyRtIOk/Jf0hfZ9vSVpQVcaIHurekeryoqSnJW2S6r6HpDmpjAXpu/lk4dhr0vuLJO1e4xxbp/o9JOmHkk6TdJ+6/j7MS9/D1MKxJ1Z97lkqN6vW95Sp04cl3S/pPElHS7ql8L3NkXSlpOWrDwrtY1AHW0lbyIPd8cr/4k+t2n9TSZfLA1fOfZJGVx1zuLoH5YqvNvDZfiXpwJLtwyUdI+kVSWepaoxm+nz/LJzzHUnHyafEFsuamL6Pt9O+Hy3ZZ11Jz1aVd0faPlrSCul1YubzXlS1T/VrWCpjiqTTJX1FHmjLlAZbSSMl7S/pnqp9Dyvsc3KhrPmSviVpjKT3SHojbe8SbCUNk//sT5YHtIXp2HWr9hkt6Rcl9X1T0g5V+42t+tznZD7jmbW+p8JnWkP+O/mGpO0K38epJWU/urjemZOHoWlQB9vCscWgVDFV/ot7ojxQPSRv8c3P7P+6pI2ryt1QnS2qonsllc2UKtZtlKTnJI0qbB8p6cJU1jxVBfmqfU7JnHuXwn4mD9bVJmXqs7s6LyDdfsaSPps55w97+qzp+NXlLfkyuWB7RGG/eSXf18Yl5S2QtKu8NVixONjKg+xd6n7BnCvvaqkuf9tMnZ+Qj9Ao1vm0zP7frPN7Wl+dF4hTS943+UW46DFJo4dCn+1FwL117rsi/rTxUuC2fqjLF4HSP4jQNB/GcyrfhPfnTsf79I4FvlOy/2i6pgSt9Je+v2Tf9fA+1qd7qMOhqYz5lQ3yPsNv4/kgAC40s7KJANfhT72LQepQPE90xcHAEYV9NszU7bfAVfj3MuAk7UP3yRIPmtmcwrYngbfwB3gVw4BzgdxU7gOAsm6eaWY2u7Dtn5kyxuPjZ1/OvN8w+TOBX6ey5wLnFPcxM0m6FfhE4a1JwNZDIdjeYma5ZCddSJqMB9u7zazeAd11k3QIEWz7WwdwQBr7WbFA0tl4sCuOjRyOZyIDwMwWSPoK8JuSfZfBA9ZpuZPLW3KHARcXcjscCnyu6v9/mSnideDtdK5qO0oanurXAeyHB55qJ0nq9hAs/RGfjj+EGVDyPshz6b64wPTivmY2R9LTwMaFt9YCvgfcX7XtwR5OfVfJtrKLHfgFeAWaFGwljQeuACrdGH8zs1ygf65k21LAR2O4SBhsflcItID/4QJvluzfQfchPdfjIxbKHKPaD33WwWdfXVXZIO96OLqwXy5vwHxgXsn25elMRzkezxtb9H7gHuBjJe/9Hvhpttatsx7lQ6hmZfZ/JbP9WTO7sOpVFqSqlQXb3KiMUfj33Sy74aMrKl6vsW/uexgSLdsQKnK3nl1aiGa2UNKN+FCxolXxKa03Z8raDHjEzP5WtW1vuuZ1nYu3XnN1zA2VWht4CA/IZYlfAFYDrkyt83MrSdfTZzqCARyUnyxD9y4SyI/zzeUxzv0s78HTcxbd2kO9inXp9nCrN1Lf75fp+plzARXyre1VItiGdnUd5cEW4OOSbsmMV90POLOw7b8K/z+XfLCopXLr/Q7wFL7iRZnhwFeAAyV9xsxuAzCzuSV1abXZ+MWkGDuK3SYV3R4iJqXdBmb2K+BXvatav9gcH99b7a0a++da2+Mj2IZ2dRt+u1e2cOlWeEuly+2+PAvURlQ9kJW0Ft3/2MYD35NU1q1h6fiyeffPweI+2FOAnfEHOWU68Fv238rH1p5rZi9k9m2lF4E5VPWTJ7nb9pVKtt2LT9JomKQV8J/R5nS9te8ve5Zs21bSJZn9RwBXl2yfE8E2tCUzeyM9VPvvkrc3wpf1ebKw/UDgGbo+7FmjrHjgx/hDuEYs7os2syclfQL/wxybP4Sx+OiGqZI+ZGbPN3jOZnsWHx1RHIO8saSRZrb4ApZGcKxb2O8FYP96ZqVVldMBTMFHpGyHX0i/gferH9ToB2hQ8UIL8EZvzhsPyEI7+wH5h2pfrt4gHyO6O3B1dcAg3/Lc28wWNvjqcouZpqfuhq/V1pPJwBOSBnREQvoMx+J9z9WWwoftVZtE18UJngAOM7Nnap1DPqlhI/kElUvxKb+3463pDwD7pIUoc/2jTZH6a8tWsVkbWKnRn38E29DOpgMPZN7bT1L1Le5K+EiEnxX2y41c2EslM4waZWZ34Qst/p6e+4HHAOdLGtnX8/aFmU0H9sX7LqsvIKdKWg4Wt2orF4Z5+LjUzc3sulplp+MOwIeFfR/vQ181lfF5M3uqv3JDlOigPH/MMLqPpa2rsBDaUmqh3lRjl52q/r018IcUSKrlnqYvjY+97bN0zm2AT5EfqF8xEfhCM87bF2b2FN4VcxKdAXd94BpJp+F3FVvjE4H+xcyOMrNaD5Yq9gfOp/tF7hoza/XKEfMpvzMCX/R01UYKi2Ab2t3l5FuMO8Pi1tR/0L1VC7XX4TpenvW/IfLpwDdIel9lm5ktSpN33gtcS+3FND/S6Dn7yTx8lt+ZeL2nArfgY2tPMrN9zOw7Zlbsciglz7r2OcrvJn7XnCrXL7Wgp2XeXgVfeqhu7Rpsh8vnsTf1RYszu4em+Btdp8lW2zV1BayHP8gpCwpPpDLKrANcUU8LJwX0CsP7gk8uTrBIS8Xviw9beyNT3ICveitpE7wfdR5wnJk9bmZXmNmXU4DtNqOsDuMoX1Id4NHe1rWPaq1e8Vl5jogeBxpIsnYNtmfSuWJoM19btvJDhL5LrZMzKW/drowHtr3wp+z/KDl+AT69t9ustmRH4DZJu8izeC3ux5WnH5woT0JzjaQNSo7tNv3bzN42swvwdbKmlZyzmPc113Ive7jTJ6nh8WF8HPMm+EVj6cLFpLfG4flNyqzXQDnDKB/fm/ueyoYHVtxO/mI7Fjgb+JE8O1sxUc6otP0LwEUx9CssCR7EA+laJe99FR//+mMzm1/yPsAlwOF4cu8yk/BhYC8CMyTdi/+xb4I/jV8Fv8X+S+G45YBvkkkwY2Z3SToGz8NQeSgm4OeFXV9O24sBbytJI4qfS5L14SHTbsBldI6znYonTX9YUq5/u9rr+MPA20sSfS/AW8plgfJYST8vTOXOje0dRnkOk1z9dqnxPS2UdALeHZWbOXcIPsV6hqRn8TukjfDftxXwIYb7RrANS4LKqISyYLsOHvTKBq8DYGazJX0Nz02QGxM7En9gtCY+5bfiSWCKmeUy1+0laTszuz3z/tP4EKdKsD2vZNWIGfjDnOIohdWBS+WpFufiD9e2AVaQdFBZDoo6jMKHeVWMwANbowmankstvsuqAv9s/AHh2iX7bwocLenX+Gy1rfBVNV7C71CKyiY8vFSyjXS+8yRdjN/BrIivCDFH0vH41O6r8LugnBXSa11g17RtEf47c6SZvdOu3QghLJayd12Qexu4sSR9X9GV+ED+XE6DMs8AO9YItBWn1uj3G0dni+pZyidp/JV8cpR/xR8u3YS3oq8A/r2XgRbgVcoT7TRqNfyB5DZV22bhuRHKdODdOY/hSWkW4C3K3MSSDeX5ZSdWbauV7/kQfGmdG/Fl3c8HvpgeXM7Gf/bX1ji+zCnAf1RScUawDQ2RNELS5pL2xK/+OR+UtI+krVKKOiSNky9xsh/5FuIUSVtWPziSNCnNtipOEa3YSdKe8pUScn2HN1He9zYTv0WsKbW+rsHHjt5Dvg8XvDV6ArBpZsbXQjxoVAL3FHzCwtRKcEiB4n143tgFeJB9T9mDp7S21zcoD4IL8OD078BGZnZn5XY5/Ty2x/uscz+PgyXtJKnSevwzHtybYRg+3A1Y3D/+WXyGWFk3h/ALx1Zmdn4a2ncr3X8WC/G+5MuAxUnszWwaHkjLuovm4y3Y/YCNzeyB6m6FdK4DgFPxC07OPPz3ZCczO7VLGZJaNUC4tw62xvLZFqdgLknuNLOyBQubJgWDH9M1YXdP/svM7pa0GXB6HfvPxXPavprOeTJpmFYddkkJW7qRdCL+xzIfbyV+Hbi00VZemj66J95SXAMPGh34H/lFwLF1tJRJkyo+jweccakMwwNxJQH2BcA3K9m/eijvQOA8fCD+MHxq7OHAdWV9tJI2B/63p3KTi83s/HTcBPzB0fr0fYTO3WY2pVCvkfgQsJPxLosOPIgdYma/LOy7Pt5inYNfUH9DjTuVdDH+HP6zH57q/xze2s915RTLWB6/uE2lc2Vjwy/cB5P5viPYtpd+D7ZDmTzb/tZ4/+3jfZ2JlEYerI7PcFoaeL7eMaWFcsbgM9gmpNfyeP/in8wsN6i+rJzKar+rpnL+YGa1cq/2Wmrp7oonWp9E/uFTNcM/5/J0Buk/mtkHMueYiH+/E/Gf17SSfYbjfayvNJhvYVW8K2Ms8Hszy6XMrFXGeLzPfwLe1XOP1VhNOR6QhSVG+mOd1sTyFuIt5Fyi8nrLebtJ5QgfEVFrIkazTMefug/Hb7tr3Vovli5QB+HTd0dTY8ZcKrNmuSnANvx5U/dOn5L6pAvhn+vdP/psQwgNSS3or+FpEq+rN9CCX6DM7Cd09pP3KtXiUBQt2xBC3VIf6bn4sCvofWt8Id5qza3l1nYi2IYQ6iJpCj4Erno4VdnY5Z7KWRZPx7hPWT9su2rnbgQ18RVC8AdvEwvbDpVUyTFRk6TRknbCpxtXuiGWGO3asj0eH5TcLD+jfMXTEJYkZeOUV8WHW90nT634f8CsykgPeVa0tfDJFYfgw/r2Bf7cwry0g0K7Btt3UvakppCUmzMfwpLkAbw1unVh+wh8+mwlQ9Yc+fps4+mciPI6Psb6eyU5EZYI7RpsQwhNZmaLJB2Oz7SaSH5Cw6j0Ej7Z4BZ8vHw9Y3HbVgTbEELdzOwRSZvi67Vtm15l+XwfwZOwXIdPSOhtLoa2EcE2hNAQM3sRnxZ8XhpzuwZdZ7/NAG6OANtVBNsQQq9VLR0zbWBrMvi189CvEEIYNCLYhhBCC0Q3QmiIpKXxnKP9tejgPDM7pZ/KDmHARLANjXoTnxv/XuCT+BLgZb6ML7TYk/F4btTKtM+38Az3IbSV6EYIDTEzmdkMM7ub7qu8VnvHzF6v4/Uc8L0WVT+EAdOuLduxKZt6sxQX0gvNdQa+jEzZwn0htIV2DbbfSa8wBKSZSd8HvjLQdQmhv0Q3QhgsrsGndobQliLYhsHiUXxV1RDaUgTbMCik9byOJVq3oU1FsA2Dhpk9AfxioOsRQn9o1wdkYRCTNAE4CziyuNS2mR1Vx/GjgWWAl+tJQJ2SpSwPzDGzt+qs49L4suDPmNn8tG04vrR2ZXTK62b2Up3lGZ4dazLeep+eyq57+e1CeRPw5dP/Xkz4Imk5YAs8IcxTZvZGb85RqPuaeMKZ6fiKuDMj0UxjomUbBsLH8dR8I+rZWdIISR+Q9N+S7gBewpfRXqrGMctJ2lvSD4CngH/gS2jXOs8qko6UdBu+PPZDdE0fuA7wR+DB9Opx8oWkYZJ2wcckPwHcgPdNPwQ8LumTKZj1SNJkSSdK+lP6PFfhk0Kq9xkF/A64Fvg98Iyk4+o9R6Esk7Q9vvrCX4CbgMq5b0triYU6Rcs2tFRaq2qPOvb5HLAZsB6wPjC6sJtRlbxa0orAf+Itz83Sf4vrYnX5f0lrAp8BVgS2BNalewNkdNrXgG/gaQQrshcLSZsAnwY+ClwNfAlvFe4DfDUdOwm4CDhC0hfM7M5CGVsA+wPLATsCqxVOM46qC46kf8NXQ6gerzwBOA3YU9LBZtbjaripZfxp4EPAFcCJqcwjgJ3SbtsAL0g6BzjFzN7pqdwlnga/mq2RwmeZPNCVHWB39OfvSsn3vW+Nunwhc8zSkmZKek5ScfHAyj4maan0759myn9D3p1QOWaYpJHp3y9njjmqcJ7lJK2RzvdA5pjN0r47lrzXbZ07SUtJOqVqn5tVWAxR0jckLSopb6/CfqtUviP591X0nKTVJI2RdE6m/tWmS1qph5/pspLuT/vvUnhvhKS/lpR7taS67lKWZNGNEFrtSKDm7WeaEjy3kULNbKGZzWvwmJlm9vce+n1HpUByTE/lSVoZHy98ctXmH6WRFtVOAx4rKeL7ktavqt8LZvZqjVOOxFvkV+K5Jb4P3El+RegJwLdq1H9zvJtgM+Bx4Nbq91Pf9aUlh+6WXqGGCLahv6wsacPCa1PgpIGuWING4d0LO9faSdIYfBmYXejsnluEB78u0oKH15QU8y7gGklj66zbBOCL+G38R8zsSDPbFg+6OVNVckchn95+Id61AXBa5uHd/UBx+0jg8DrrvMSKYBv6y3p0tngqr12BMQNZqV4YB1xM5yqxOSfQ2Z9Z8UBaQqbM5Zntq+N9pfV4BzjUzO4tbD8Ff6BVZgzesl5M3v1yAbBh1ebrM8e/DRRb6gA7yEdwhIx2fUB2FLWv7r11F75kc+jZ7WZ2WnGjpEnAoQNQn96aCjwMHED32/NZAJI2xANc8Yn/4zXKfRh4ms6WZMUIfLTGb+qo2yK6tzIxs9ckHYePSCgbhfBvkj5T9VBrY2CHQrm5IW1z0vtFo/BhbffXUe8lUrsGW9Uz/rLhQtX0IpdEpwAHDnQlGjAJ2MHMas1s25vyoJbtbzUzyR9oFoMtwM6SrI+/w/en869Y8t7IdN5H0/9/Gh+3XPFmST9zxULyfcLvJoJtVrsG2zB4vYKPVV17oCtSp0t6CLSQv9t5pYfjcq3HVYCVarxfj9l4y7ks2EJ6SCkf0fHxwnsdkvbLHLc23YfUVcSIhBoi2IaWMrMFkq7DRyUMBW/XsU/uwvFaD8dNr/HeKvQt2M4HZtZ4v7Ks0fvpOnYYvF93BuV9s68Cu2fKfLiRCi5pItiGgfALYE/K+/6Golyi+p4S2NcKtvWOSMhZSO0LRWWa9LtL3hsGjDGzX/exDqFKjEYILWdm08xsSzPrqeU3VOQWvywLZNVmku///Gfvq+N9wnQG1DKV/uTcJIdP9eX8obsItmFQkTRloOvQC7lELz0F2wWUt+4XAc/3qUau1t93pVWd64/eWdIKTahDSCLYhkFDnlXrrIGuRy/kWujv6uG40ZQ/bLqvr7kGJHWQn6k308xmpX/nWtBLAYf1pQ6hqwi2YTD5Vzyz1lDzaGb75BT0cnLB8Oo+1gc8iOe6N86u+veDNco4QdLkJtQlEME2DBJpCNLX6D5eNTfeExr//c2mZOyjezLbV6TrrKyi4igA8C6JeiY09GQE5cH8DTwzGABm9g/g7kwZywE3S9pVhWQ61VKCmi0kjc/tEyLYhsFjC3yqalHuiX0Hnjy7C3l6wFxQLSu/GS4jP7Ji+xrHlQXi/6U8SU2jxuFTposuLyZsx1eizl3UVscT3VwkaePqlrqkDkk7ALcD3yX/sC8wNIZ+7ZCSfNSjMoB7G0n9MayoZnq60Cd74DObipm7chMDlsLzLfwEFmfc2gefYPB3fApq0RpNmJnVjZm9IOkE4Nt0/5vaWtLZxXOm/ulicpufAF9tUv32peusMIBngP8p2fd24F7ykzPG4Hl19wfelPQYfqGbjH/e3wCHm9nsJtS7fdWRAzMMHYM+n22mnGGSXkvHvVl4b/ca55gv6UFJD8nz2x4vv6X9fO77Ucp5W1KHXD7buoZASRop6bqS42dLWqVk/60K+/1EKYdvpvyyfLazJG1Usu9ESTMK+74qaa0a5a+c9mnUWarRxRA6RTdCGAyOIj8B4Hrgr5n3hgMb4NNSdwa+m3KuXpvZfx3g2/JlYpoaIFIu3cPwW+7qu6qxwK2qStotT2d4On7b/QCeK+JTjebwxZO/bKuqJW9SwL4Q728lneMO4CPAtBr1fwlfVaLeWWAv4JnOvlgjj0KoYlJkV2kjd6Z8pv1G/iBrf3ya5xTgPZldbyb/4KWa4blQKzlWZ5tZlwc7kvbBb7GLD2Bm4Em9Lym5TX8Nf0A0L71m4smwrwNuMbMZ8v7dg4APAh+j+9I74EHlITyD1yPAr2vdLqdg9yXgaDzQVgLhPfhSPxPSfyfjibwvqGfRR0nP0XU9NPBAOhvPmXsV3o12fPrci4A3gW8CZ9QbyOV9sj8CPoF3HxQfWM7Bc/Ee0UaTUloigm17aVWw3Z7+e7K/wMx+WzhnB7A53gJ8D77S6/XAmWb2TKaeh+FP3v+RXi8VW2Ap2G7XQN3mAnfUs0KvpHXxRS13wpOPL49nxLoWXw3h8UZasplg+waep2BlYC88k9eq+EXld8BdZtbw5Ij0fa+H9+Fui68BNwFPIHQWcE+srNu4CLbtpd+DbRgYNYLtFDN7ZACqFBoUfbYhhNACEWxDCKEFItiGEEILRLANIYQWiGAbQggtEME2hBBaIIJtCCG0wFBIRBPCEknSmvgU2smUT2ceDXxJ0uN4EvCHzeyu1tUwNCKCbQiD10R8aZ23gDNq7NeBr8b7JhDBdpCKYBvCIGVm9wH3DXQ9QnNEn20IIbRABNsQQmiBCLYhhNACEWxDCKEFItiGEEILRLANIYQWiGAbQggtEME2hBBaIIJtCCG0QATbEEJogQi2IYTQAhFsQwihBYYD8we6EqFpFgx0BUIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCKEu/w8hHlPfc6ehegAAAABJRU5ErkJggg==" alt="Investigate Europe"></a>
 </div></footer>
 <script>
 'use strict';
-var DATA = {"active": [{"title": "Microsoft", "sub": "37 data centres", "v": 1157.7, "link": "Microsoft", "rows": [["Operator", "Microsoft"], ["Data centres", "37"], ["Total capacity", "1,157.7 MW"], ["Average per site", "31.3 MW"]]}, {"title": "Google", "sub": "10 data centres", "v": 1137.7, "link": "Google", "rows": [["Operator", "Google"], ["Data centres", "10"], ["Total capacity", "1,137.7 MW"], ["Average per site", "113.8 MW"]]}, {"title": "Digital Realty", "sub": "108 data centres", "v": 1066.3, "link": "Digital Realty", "rows": [["Operator", "Digital Realty"], ["Data centres", "108"], ["Total capacity", "1,066.3 MW"], ["Average per site", "9.9 MW"]]}, {"title": "Amazon", "sub": "36 data centres", "v": 1014.6, "link": "Amazon", "rows": [["Operator", "Amazon"], ["Data centres", "36"], ["Total capacity", "1,014.6 MW"], ["Average per site", "28.2 MW"]]}, {"title": "Equinix", "sub": "92 data centres", "v": 726.3, "link": "Equinix", "rows": [["Operator", "Equinix"], ["Data centres", "92"], ["Total capacity", "726.3 MW"], ["Average per site", "7.9 MW"]]}], "planned": [{"title": "Google", "sub": "17 data centres", "v": 5205.3, "link": "Google", "rows": [["Operator", "Google"], ["Data centres", "17"], ["Total capacity", "5,205.3 MW"], ["Average per site", "306.2 MW"]]}, {"title": "SoftBank", "sub": "3 data centres", "v": 2700, "link": "SoftBank", "rows": [["Operator", "SoftBank"], ["Data centres", "3"], ["Total capacity", "2,700 MW"], ["Average per site", "900.0 MW"]]}, {"title": "Apatura", "sub": "8 data centres", "v": 2600, "link": "Apatura", "rows": [["Operator", "Apatura"], ["Data centres", "8"], ["Total capacity", "2,600 MW"], ["Average per site", "325.0 MW"]]}, {"title": "Data4", "sub": "12 data centres", "v": 2535.4, "link": "Data4", "rows": [["Operator", "Data4"], ["Data centres", "12"], ["Total capacity", "2,535.4 MW"], ["Average per site", "211.3 MW"]]}, {"title": "EdgeConneX", "sub": "11 data centres", "v": 2366.9, "link": "EdgeConneX", "rows": [["Operator", "EdgeConneX"], ["Data centres", "11"], ["Total capacity", "2,366.9 MW"], ["Average per site", "215.2 MW"]]}]};
+var DATA = {"active": [{"title": "Microsoft", "sub": "37 data centres", "v": 1157.7, "link": "Microsoft", "rows": [["Operator", "Microsoft"], ["Data centres", "37"], ["Total capacity", "1,157.7 MW"], ["Average per site", "31.3 MW"]]}, {"title": "Google", "sub": "10 data centres", "v": 1137.7, "link": "Google", "rows": [["Operator", "Google"], ["Data centres", "10"], ["Total capacity", "1,137.7 MW"], ["Average per site", "113.8 MW"]]}, {"title": "Digital Realty", "sub": "108 data centres", "v": 1066.3, "link": "Digital Realty", "rows": [["Operator", "Digital Realty"], ["Data centres", "108"], ["Total capacity", "1,066.3 MW"], ["Average per site", "9.9 MW"]]}, {"title": "Amazon", "sub": "36 data centres", "v": 1014.6, "link": "Amazon", "rows": [["Operator", "Amazon"], ["Data centres", "36"], ["Total capacity", "1,014.6 MW"], ["Average per site", "28.2 MW"]]}, {"title": "Equinix", "sub": "92 data centres", "v": 726.3, "link": "Equinix", "rows": [["Operator", "Equinix"], ["Data centres", "92"], ["Total capacity", "726.3 MW"], ["Average per site", "7.9 MW"]]}]};
 var UNIT_SHORT = "MW";
 var SUM_LABEL = "Top 5 total:";
 var NOTE_BOTH = "Total capacity in MW. Planned capacity of the top five is about <b>{r}&times;</b> the active capacity of the top five. Click a bar for details.";
@@ -155,7 +154,7 @@ var openKey = null;
 var chart = document.getElementById('chart');
 var tip = document.getElementById('tip');
 
-function groups(){ return view === 'both' ? ['active','planned'] : [view]; }
+function groups(){ return ['active']; }
 function sum(g){ return DATA[g].reduce(function(a, d){ return a + d.v; }, 0); }
 
 function renderSummary(){
@@ -185,8 +184,7 @@ function render(){
   gs.forEach(function(g){ DATA[g].forEach(function(d){ if (d.v > max) max = d.v; }); });
   var html = '';
   gs.forEach(function(g){
-    html += '<section><div class="ghead"><span class="dot ' + g + '"></span><h2>' + GROUP_LABEL[g] + ' &middot; top 5</h2>' +
-            '<span class="gsum">' + SUM_LABEL + ' ' + fmt(Math.round(sum(g) * 100) / 100) + ' ' + UNIT_SHORT + '</span></div>';
+    html += '<section>';
     DATA[g].forEach(function(d, i){
       var w = Math.max(0.5, d.v / max * 84), key = g + '|' + i;
       html += '<div class="row' + (openKey === key ? ' open' : '') + '" role="button" tabindex="0" aria-expanded="' + (openKey === key) + '"' +
@@ -198,9 +196,7 @@ function render(){
     html += '</section>';
   });
   chart.innerHTML = html;
-  chart.classList.toggle('two', view === 'both');
-  renderSummary();
-}
+  }
 
 function rowData(row){ return DATA[row.getAttribute('data-g')][+row.getAttribute('data-i')]; }
 function hideTip(){ tip.style.display = 'none'; chart.classList.remove('has-hover');
@@ -246,6 +242,10 @@ if (canHover) {
 }
 render();
 
+/* tell a parent page (iframe embed) how tall the content is, so it can size the frame */
+function postHeight(){ try { parent.postMessage({ type: 'blackout-chart-height', height: Math.ceil(document.body.getBoundingClientRect().height) }, '*'); } catch (e) {} }
+window.addEventListener('load', postHeight); window.addEventListener('resize', postHeight);
+if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
 </script>
 </body>
 </html>
