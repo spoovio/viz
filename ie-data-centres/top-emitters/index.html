@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blackout Series - Top 10 emitters</title>
+<title>Blackout Series - Top 5 emitters</title>
 <style>
   :root{ --bg:#000; --text:#ececec; --muted:#8b8b8b; --line:#262626; --glass:rgba(10,10,10,.78);
          --active:#fff4d6; --planned:#ffb040; }
@@ -119,18 +119,11 @@
 <header id="top">
   <div id="brand">
     <img src="logo.png" alt="" onerror="this.remove()">
-    <div><h1>Blackout Series</h1><p>Top 10 emitters: active vs planned sites</p></div>
-  </div>
-  <div id="controls">
-    <div class="seg" id="view" role="group" aria-label="Show sites">
-      <button type="button" data-v="both" aria-pressed="true">Active + planned</button>
-      <button type="button" data-v="active" aria-pressed="false">Active</button>
-      <button type="button" data-v="planned" aria-pressed="false">Planned</button>
-    </div>
+    <div><h1>Blackout Series</h1><p>Top 5 emitters: active vs planned sites</p></div>
   </div>
 </header>
 <section id="summary" aria-live="polite"></section>
-<main id="chart" class="chart" aria-label="Top 10 emitters"></main>
+<main id="chart" class="chart" aria-label="Top 5 emitters"></main>
 <div id="tip" role="tooltip"></div>
 <footer><div class="in">
   <div class="ft">Source: Lorem Ipsum<br>
@@ -140,12 +133,12 @@
 </div></footer>
 <script>
 'use strict';
-var DATA = {"active": [{"title": "Google Eemshaven Data Center", "sub": "Google - Het Hogeland, Netherlands", "v": 638026, "link": "Google", "rows": [["Operator", "Google"], ["City", "Het Hogeland"], ["Country", "Netherlands"], ["GHG emissions (Scope 1+2)", "638,026 t CO2e"]]}, {"title": "Google Middenmeer Data Center - Middenmeer", "sub": "Google - Hollands Kroon, Netherlands", "v": 316120, "link": "Google", "rows": [["Operator", "Google"], ["City", "Hollands Kroon"], ["Country", "Netherlands"], ["GHG emissions (Scope 1+2)", "316,120 t CO2e"]]}, {"title": "Vantage Cardiff (CWL1) - 1", "sub": "Vantage - Newport, United Kingdom", "v": 184282, "link": "Vantage", "rows": [["Operator", "Vantage"], ["City", "Newport"], ["Country", "United Kingdom"], ["GHG emissions (Scope 1+2)", "184,282 t CO2e"]]}, {"title": "Google Mons", "sub": "Google - Saint-Ghislain, Belgium", "v": 140962, "link": "Google", "rows": [["Operator", "Google"], ["City", "Saint-Ghislain"], ["Country", "Belgium"], ["GHG emissions (Scope 1+2)", "140,962 t CO2e"]]}, {"title": "FRA2 - Frankfurt II Campus", "sub": "Vantage - Raunheim, Germany", "v": 125842, "link": "Vantage", "rows": [["Operator", "Vantage"], ["City", "Raunheim"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "125,842 t CO2e"]]}, {"title": "Vantage Frankfurt I (FRA1)", "sub": "Vantage - Offenbach am Main, Germany", "v": 125842, "link": "Vantage", "rows": [["Operator", "Vantage"], ["City", "Offenbach am Main"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "125,842 t CO2e"]]}, {"title": "NTT Frankfurt 1", "sub": "NTT - Frankfurt, Germany", "v": 120850, "link": "NTT", "rows": [["Operator", "NTT"], ["City", "Frankfurt"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "120,850 t CO2e"]]}, {"title": "Palvelinkeskus Hamina", "sub": "Google - Hamina, Finland", "v": 105166, "link": "Google", "rows": [["Operator", "Google"], ["City", "Hamina"], ["Country", "Finland"], ["GHG emissions (Scope 1+2)", "105,166 t CO2e"]]}, {"title": "NTT Frankfurt 3 Data Center (FRA3)", "sub": "NTT - Rüsselsheim am Main, Germany", "v": 104300, "link": "NTT", "rows": [["Operator", "NTT"], ["City", "Rüsselsheim am Main"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "104,300 t CO2e"]]}, {"title": "CloudHQ FRA1", "sub": "CloudHQ - Offenbach am Main, Germany", "v": 101426, "link": "CloudHQ", "rows": [["Operator", "CloudHQ"], ["City", "Offenbach am Main"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "101,426 t CO2e"]]}], "planned": [{"title": "Schuby", "sub": "NORTHERN DATACENTER GmbH - Schuby, Germany", "v": 3146058, "link": "NORTHERN DATACENTER GmbH", "rows": [["Operator", "NORTHERN DATACENTER GmbH"], ["City", "Schuby"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "3,146,058 t CO2e"]]}, {"title": "Dummerstorf", "sub": "Schwarz Digits (STACKIT) - Dummerstorf, Germany", "v": 2696621, "link": "Schwarz Digits (STACKIT)", "rows": [["Operator", "Schwarz Digits (STACKIT)"], ["City", "Dummerstorf"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "2,696,621 t CO2e"]]}, {"title": "Dunoon campus", "sub": "Argyll Infrastructure Holdings (AIH) - Dunoon, United Kingdom", "v": 2550963, "link": "Argyll Infrastructure Holdings (AIH)", "rows": [["Operator", "Argyll Infrastructure Holdings (AIH)"], ["City", "Dunoon"], ["Country", "United Kingdom"], ["GHG emissions (Scope 1+2)", "2,550,963 t CO2e"]]}, {"title": "Wimex Rechenzentrum Köthen", "sub": "Energiecampus Köthen GmbH - Köthen, Germany", "v": 2247184, "link": "Energiecampus Köthen GmbH", "rows": [["Operator", "Energiecampus Köthen GmbH"], ["City", "Köthen"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "2,247,184 t CO2e"]]}, {"title": "Pantheon Atlas Topusko", "sub": "Pantheon Atlas - Topusko, Croatia", "v": 2103891, "link": "Pantheon Atlas", "rows": [["Operator", "Pantheon Atlas"], ["City", "Topusko"], ["Country", "Croatia"], ["GHG emissions (Scope 1+2)", "2,103,891 t CO2e"]]}, {"title": "AWS European Sovereign Cloud - Rechenzentrum Baruth/Mark", "sub": "Amazon - Baruth/Mark, Germany", "v": 2089881, "link": "Amazon", "rows": [["Operator", "Amazon"], ["City", "Baruth/Mark"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "2,089,881 t CO2e"]]}, {"title": "Valeon", "sub": "Xlinks - Alverdiscott, United Kingdom", "v": 1913222, "link": "Xlinks", "rows": [["Operator", "Xlinks"], ["City", "Alverdiscott"], ["Country", "United Kingdom"], ["GHG emissions (Scope 1+2)", "1,913,222 t CO2e"]]}, {"title": "Engrida", "sub": "Wirth Group - Philippsburg, Germany", "v": 1573029, "link": "Wirth Group", "rows": [["Operator", "Wirth Group"], ["City", "Philippsburg"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "1,573,029 t CO2e"]]}, {"title": "Freyenstein", "sub": "Serban DC - Wittstock, Germany", "v": 1573029, "link": "Serban DC", "rows": [["Operator", "Serban DC"], ["City", "Wittstock"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "1,573,029 t CO2e"]]}, {"title": "Village of cambois - cambois data centre campus - phase 1", "sub": "Renaissance Land - Bedlington, United Kingdom", "v": 1403029, "link": "Renaissance Land", "rows": [["Operator", "Renaissance Land"], ["City", "Bedlington"], ["Country", "United Kingdom"], ["GHG emissions (Scope 1+2)", "1,403,029 t CO2e"]]}]};
+var DATA = {"active": [{"title": "Google Eemshaven Data Center", "sub": "Google - Het Hogeland, Netherlands", "v": 564708, "link": "Google", "rows": [["Operator", "Google"], ["City", "Het Hogeland"], ["Country", "Netherlands"], ["GHG emissions (Scope 1+2)", "564,708 t CO2e"]]}, {"title": "Google Middenmeer Data Center - Middenmeer", "sub": "Google - Hollands Kroon, Netherlands", "v": 316120, "link": "Google", "rows": [["Operator", "Google"], ["City", "Hollands Kroon"], ["Country", "Netherlands"], ["GHG emissions (Scope 1+2)", "316,120 t CO2e"]]}, {"title": "Google Mons", "sub": "Google - Saint-Ghislain, Belgium", "v": 315324, "link": "Google", "rows": [["Operator", "Google"], ["City", "Saint-Ghislain"], ["Country", "Belgium"], ["GHG emissions (Scope 1+2)", "315,324 t CO2e"]]}, {"title": "Vantage Cardiff (CWL1) - 1", "sub": "Vantage - Newport, United Kingdom", "v": 188771, "link": "Vantage", "rows": [["Operator", "Vantage"], ["City", "Newport"], ["Country", "United Kingdom"], ["GHG emissions (Scope 1+2)", "188,771 t CO2e"]]}, {"title": "WAR01 - 1", "sub": "Data4 - Warsaw, Poland", "v": 161756, "link": "Data4", "rows": [["Operator", "Data4"], ["City", "Warsaw"], ["Country", "Poland"], ["GHG emissions (Scope 1+2)", "161,756 t CO2e"]]}], "planned": [{"title": "Schuby", "sub": "NORTHERN DATACENTER GmbH - Schuby, Germany", "v": 3146058, "link": "NORTHERN DATACENTER GmbH", "rows": [["Operator", "NORTHERN DATACENTER GmbH"], ["City", "Schuby"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "3,146,058 t CO2e"]]}, {"title": "Pantheon Atlas Topusko", "sub": "Pantheon Atlas - Topusko, Croatia", "v": 2103891, "link": "Pantheon Atlas", "rows": [["Operator", "Pantheon Atlas"], ["City", "Topusko"], ["Country", "Croatia"], ["GHG emissions (Scope 1+2)", "2,103,891 t CO2e"]]}, {"title": "AWS European Sovereign Cloud - Rechenzentrum Baruth/Mark", "sub": "AWS Germany GmbH - Baruth/Mark, Germany", "v": 2089881, "link": "AWS Germany GmbH", "rows": [["Operator", "AWS Germany GmbH"], ["City", "Baruth/Mark"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "2,089,881 t CO2e"]]}, {"title": "Valeon", "sub": "Xlinks - Alverdiscott, United Kingdom", "v": 1913222, "link": "Xlinks", "rows": [["Operator", "Xlinks"], ["City", "Alverdiscott"], ["Country", "United Kingdom"], ["GHG emissions (Scope 1+2)", "1,913,222 t CO2e"]]}, {"title": "Freyenstein", "sub": "Noya Generalplanung und Projektmanagement GmbH; Serban DC - Wittstock, Germany", "v": 1617972, "link": "Noya Generalplanung und Projektmanagement GmbH; Serban DC", "rows": [["Operator", "Noya Generalplanung und Projektmanagement GmbH; Serban DC"], ["City", "Wittstock"], ["Country", "Germany"], ["GHG emissions (Scope 1+2)", "1,617,972 t CO2e"]]}]};
 var UNIT_SHORT = "t CO2e";
-var SUM_LABEL = "Top 10 total:";
-var NOTE_BOTH = "The ten largest <b>planned</b> sites would emit about <b>{r}&times;</b> as much as the ten largest <b>active</b> sites. Same scale for both groups. Click a bar for details.";
+var SUM_LABEL = "Top 5 total:";
+var NOTE_BOTH = "The five largest <b>planned</b> sites would emit about <b>{r}&times;</b> as much as the five largest <b>active</b> sites. Same scale for both groups. Click a bar for details.";
 var NOTE_ONE = "Greenhouse gas emissions, Scope 1 + 2. Click a bar for details.";
-var LINK_ALL = true;
+var LINK_ALL = false;
 var SHORT = true;
 
 var nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
@@ -169,7 +162,7 @@ function renderSummary(){
   var gs = groups(), html = '';
   gs.forEach(function(g){
     html += '<div class="stat"><div class="num">' + (SHORT ? fmtShort(sum(g)) : fmt(Math.round(sum(g)))) + '<small>' + UNIT_SHORT + '</small></div>' +
-            '<div class="lbl"><span class="dot ' + g + '"></span>' + GROUP_LABEL[g] + ' - top 10 total</div></div>';
+            '<div class="lbl"><span class="dot ' + g + '"></span>' + GROUP_LABEL[g] + ' - top 5 total</div></div>';
   });
   var note = '';
   if (view === 'both') {
@@ -192,7 +185,7 @@ function render(){
   gs.forEach(function(g){ DATA[g].forEach(function(d){ if (d.v > max) max = d.v; }); });
   var html = '';
   gs.forEach(function(g){
-    html += '<section><div class="ghead"><span class="dot ' + g + '"></span><h2>' + GROUP_LABEL[g] + ' &middot; top 10</h2>' +
+    html += '<section><div class="ghead"><span class="dot ' + g + '"></span><h2>' + GROUP_LABEL[g] + ' &middot; top 5</h2>' +
             '<span class="gsum">' + SUM_LABEL + ' ' + fmt(Math.round(sum(g) * 100) / 100) + ' ' + UNIT_SHORT + '</span></div>';
     DATA[g].forEach(function(d, i){
       var w = Math.max(0.5, d.v / max * 84), key = g + '|' + i;
@@ -207,15 +200,7 @@ function render(){
   chart.innerHTML = html;
   chart.classList.toggle('two', view === 'both');
   renderSummary();
-  Array.prototype.forEach.call(document.querySelectorAll('#view button'), function(b){
-    b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === view));
-  });
 }
-
-document.getElementById('view').addEventListener('click', function(e){
-  var b = e.target.closest('button'); if (!b) return;
-  view = b.getAttribute('data-v'); openKey = null; hideTip(); render();
-});
 
 function rowData(row){ return DATA[row.getAttribute('data-g')][+row.getAttribute('data-i')]; }
 function hideTip(){ tip.style.display = 'none'; chart.classList.remove('has-hover');
