@@ -250,22 +250,7 @@
     padding:12px;
   }
   #top-pop.open{ display:block; }
-  #top-tabs{ display:flex; gap:6px; margin-bottom:10px; }
-  #top-tabs button{
-    flex:1 1 0;
-    background:transparent;
-    border:1px solid var(--line);
-    color:var(--muted);
-    font-family:inherit;
-    font-size:12px;
-    padding:6px 8px;
-    cursor:pointer;
-  }
-  #top-tabs button[aria-pressed="true"]{
-    background:#ececec;
-    color:#000;
-    font-weight:500;
-  }
+  #top-title{ font-size:12px; color:var(--muted); margin-bottom:10px; letter-spacing:.04em; }
   #top-list{ list-style:none; }
   #top-list li{
     display:flex;
@@ -575,10 +560,7 @@
 </div>
 
 <div id="top-pop" role="dialog" aria-label="Rankings">
-  <div id="top-tabs">
-    <button id="tab-sites" aria-pressed="true">Top sites</button>
-    <button id="tab-countries" aria-pressed="false">By country</button>
-  </div>
+  <div id="top-title">Emissions by country (MtCO2e)</div>
   <ul id="top-list"></ul>
 </div>
 
@@ -1737,8 +1719,6 @@ var countrySel = el('country');
 var clearBtn = el('clear');
 var topBtn = el('top-btn');
 var topPop = el('top-pop');
-var tabSites = el('tab-sites');
-var tabCountries = el('tab-countries');
 var topList = el('top-list');
 var statSites = el('stat-sites');
 var statEmissions = el('stat-emissions');
@@ -1794,6 +1774,8 @@ function applyStartView() {
     maxZoom: SETTINGS.P95_ZOOM_CAP,
     animate: false
   });
+  /* start one zoom level closer */
+  map.setZoom(Math.min(map.getZoom() + 1, SETTINGS.MAX_ZOOM), { animate: false });
 }
 
 btnReset.addEventListener('click', function () {
@@ -2085,28 +2067,26 @@ function updateLegend() {
 /* ============================================================
    RANKINGS
 ============================================================ */
-var rankTab = 'sites';
+function fmtMt(t) {
+  var m = t / 1e6;
+  if (m >= 10) return m.toFixed(1);
+  if (m >= 1) return m.toFixed(2);
+  return m.toFixed(3);
+}
 
 function renderRankings() {
   topList.innerHTML = '';
-  if (rankTab === 'sites') {
-    var sorted = visible.slice().sort(function (a, b) { return b.emissions - a.emissions; }).slice(0, 10);
-    for (var i = 0; i < sorted.length; i++) {
-      topList.appendChild(rankItem(i + 1, sorted[i].name, fmtShort(sorted[i].emissions) + ' tCO2e', sorted[i], null));
-    }
-  } else {
-    var byC = {};
-    for (var j = 0; j < visible.length; j++) {
-      if (!byC[visible[j].country]) byC[visible[j].country] = 0;
-      byC[visible[j].country] += visible[j].emissions;
-    }
-    var arr = [];
-    for (var k in byC) if (byC.hasOwnProperty(k)) arr.push([k, byC[k]]);
-    arr.sort(function (a, b) { return b[1] - a[1]; });
-    arr = arr.slice(0, 10);
-    for (var m = 0; m < arr.length; m++) {
-      topList.appendChild(rankItem(m + 1, arr[m][0], fmtShort(arr[m][1]) + ' tCO2e', null, arr[m][0]));
-    }
+  var byC = {};
+  for (var j = 0; j < visible.length; j++) {
+    if (!byC[visible[j].country]) byC[visible[j].country] = 0;
+    byC[visible[j].country] += visible[j].emissions;
+  }
+  var arr = [];
+  for (var k in byC) if (byC.hasOwnProperty(k)) arr.push([k, byC[k]]);
+  arr.sort(function (a, b) { return b[1] - a[1]; });
+  arr = arr.slice(0, 10);
+  for (var m = 0; m < arr.length; m++) {
+    topList.appendChild(rankItem(m + 1, arr[m][0], fmtMt(arr[m][1]) + ' MtCO2e', null, arr[m][0]));
   }
 }
 
@@ -2147,18 +2127,6 @@ function closeRankings() {
 topBtn.addEventListener('click', function (e) {
   e.stopPropagation();
   if (topPop.classList.contains('open')) closeRankings(); else openRankings();
-});
-tabSites.addEventListener('click', function () {
-  rankTab = 'sites';
-  tabSites.setAttribute('aria-pressed', 'true');
-  tabCountries.setAttribute('aria-pressed', 'false');
-  renderRankings();
-});
-tabCountries.addEventListener('click', function () {
-  rankTab = 'countries';
-  tabSites.setAttribute('aria-pressed', 'false');
-  tabCountries.setAttribute('aria-pressed', 'true');
-  renderRankings();
 });
 document.addEventListener('click', function (e) {
   if (!topPop.classList.contains('open')) return;
