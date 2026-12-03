@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Stackbo Supply Chain Org Chart</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+svg{max-width:100%}
+[hidden]{display:none!important}
+
+/* Layout: one open path at a time. ≥900px: four columns left→right joined by hairline connectors.
+   <900px: the same path stacked vertically; chosen levels fold down to their selected row. */
+:root{
+  --bg:#FAFAF8; --ink:#1C1E23; --muted:#6C6F77; --rule:#D8D7D3; --hover:#F0EFEC;
+  --client:#2E3C8A; --ofci:#3F8A3D; --gc:#B5623D; --sub:#2479BA; --chain:#C99A0A;
+  --serif:"PT Serif", Georgia, "Times New Roman", serif;
+  --sans:Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#16181C; --ink:#ECEAE5; --muted:#9A9DA4; --rule:#34373E; --hover:#22252B;
+  --client:#8E9CEB; --ofci:#6FBF6B; --gc:#E39672; --sub:#62B2EC; --chain:#E6C34A; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#16181C; --ink:#ECEAE5; --muted:#9A9DA4; --rule:#34373E; --hover:#22252B;
+  --client:#8E9CEB; --ofci:#6FBF6B; --gc:#E39672; --sub:#62B2EC; --chain:#E6C34A; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:18px 14px;display:flex;flex-direction:column;gap:20px}
+
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:end}
+.logo{height:26px;width:auto;display:block;color:var(--ink);flex:none}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem, 1.05rem + 1vw, 1.75rem);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.meta{margin:0;color:var(--muted);font-size:.88rem}
+.legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:0 0 3px 3px;flex:none;background:var(--c)}
+
+.search{position:relative;width:min(300px, 100%)}
+.search input{width:100%;font:inherit;font-size:.9rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:8px 2px;border-radius:0}
+.search input:focus{outline:none;border-bottom-color:var(--ink)}
+.results{position:absolute;z-index:3;left:0;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.08);list-style:none;margin:0;padding:4px;max-height:320px;overflow:auto}
+.results button{all:unset;box-sizing:border-box;display:block;width:100%;padding:7px 9px;border-radius:4px;cursor:pointer;font-size:.88rem}
+.results button:hover,.results button:focus-visible{background:var(--hover)}
+.results small{display:block;color:var(--muted);font-size:.76rem}
+.results .none{padding:8px 9px;color:var(--muted);font-size:.85rem}
+
+/* ---------- navigator ---------- */
+.nav{position:relative}
+.track{position:relative;display:grid;grid-template-columns:minmax(110px,.55fr) repeat(3, minmax(0,1fr));gap:0 56px;height:400px}
+.swipe{display:none}
+.crumbs{display:none}
+@media (min-width:900px){
+  /* tall enough for all 28 direct subcontractors in one column (28px header + 28 rows of 30px) */
+  .track{height:878px}
+  .item{min-height:30px;padding:4px 10px;font-size:.9rem}
+}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--rule);stroke-width:1}
+.wires path.on{stroke:var(--muted)}
+.col{min-width:0;min-height:0;display:flex;flex-direction:column}
+.col .list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.col.over .list{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent)}
+.col.enter{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.head{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);height:28px;display:flex;align-items:flex-start;gap:6px}
+.head .ct{font-variant-numeric:tabular-nums;opacity:.8}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.item{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:34px;padding:6px 10px;border-radius:5px;font-size:.92rem;line-height:1.25;position:relative}
+button.item{cursor:pointer}
+button.item:hover{background:var(--hover)}
+button.item:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.item .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.item .n{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.item .chev{width:7px;height:7px;border-right:1.5px solid var(--muted);border-top:1.5px solid var(--muted);transform:rotate(45deg);flex:none;margin-right:2px}
+.item.sel{background:color-mix(in srgb, var(--c) 13%, var(--bg));font-weight:700}
+.item.sel .n{color:var(--ink)}
+.item.sel .chev{border-color:var(--ink)}
+.item.hit{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.item.root{font-size:1rem}
+.item.root .nm{white-space:nowrap}
+.empty{color:var(--muted);font-size:.85rem;padding:6px 0;max-width:24ch}
+
+/* ---------- small screens: same chain, slides sideways ---------- */
+@media (max-width:899px){
+  .nav{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .track{width:max-content;grid-template-columns:max-content;grid-auto-columns:min(74vw, 300px);grid-auto-flow:column;gap:0 36px;height:408px}
+  .col{scroll-snap-align:start}
+  .col[aria-hidden="true"],.col.placeholder{display:none}
+  .item{min-height:38px}
+  .swipe{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+  .item.root{padding-right:12px}
+  .item.root .nm{white-space:nowrap}
+  .crumbs{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:-6px}
+  .back{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);padding:0;cursor:pointer;display:grid;place-items:center}
+  .back svg{width:14px;height:14px}
+  .back:disabled{opacity:.3;cursor:default}
+  .back:focus-visible,.trail button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .trail{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+  .trail::-webkit-scrollbar{display:none}
+  .trail li{display:flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+  .trail li+li::before{content:"›";color:var(--muted)}
+  .trail button{all:unset;cursor:pointer;font-size:.84rem;color:var(--muted);padding:6px 2px}
+  .trail button[aria-current="true"]{color:var(--ink);font-weight:700}
+}
+@media (max-width:560px){ header{grid-template-columns:1fr} .search{width:100%} }
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 20px;font-size:.78rem;line-height:1.5;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+footer .credits{display:flex;flex-direction:column}
+footer a{color:var(--ink);text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){ .col.enter{animation:none} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Stackbo-Structured Org chart of supply chain</h1>
+      <p class="meta" id="meta"></p>
+      <ul class="legend" id="legend"></ul>
+      <p class="swipe">Swipe sideways to follow the chain <span aria-hidden="true">→</span></p>
+    </div>
+    <div class="search">
+      <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Find a company</label>
+      <input id="q" type="search" placeholder="Find a company" autocomplete="off" aria-controls="results">
+      <ul class="results" id="results" hidden></ul>
+    </div>
+  </header>
+
+  <nav class="crumbs" aria-label="Path through the chain">
+    <button type="button" class="back" id="back" aria-label="Back one level"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2 4 7l5 5"/></svg></button>
+    <ol class="trail" id="trail"></ol>
+  </nav>
+  <main class="nav" id="nav" aria-label="Supply chain"></main>
+
+  <footer>
+    <div class="credits">
+      <span>Source: Lorem ipsum</span>
+      <span>Visual created by <a href="https://spoovio.com/" target="_blank" rel="noopener">Spoovio</a></span>
+    </div>
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" fill="currentColor" role="img" aria-label="Investigate Europe">
+
+
+
+
+<g>
+	<g>
+		<polygon fill="#E20613" points="360,0 53.334,0 0,53.203 0,359.953 360,359.953 		"/>
+		<g>
+			<rect x="125.543" y="88.035" fill="#FFFFFF" width="36" height="183.977"/>
+			<rect x="166.457" y="87.941" fill="#FFFFFF" width="68" height="35.996"/>
+			<rect x="166.457" y="161.979" fill="#FFFFFF" width="62" height="35.996"/>
+			<rect x="166.457" y="236.016" fill="#FFFFFF" width="68" height="35.996"/>
+		</g>
+		<rect x="360" fill="none" width="720" height="360"/>
+		<path d="M479.018,160.697l6.702-0.851v-69.34l-6.702-0.851v-1.701h29.783v1.701l-6.596,0.851v69.34l6.596,0.851
+			v1.701h-29.783V160.697z"/>
+		<path d="M514.971,160.697l5.637-0.851v-44.028l-5.743,0.957l-0.214-1.808l19.039-4.042h1.702v11.061
+			l18.825-11.592c10.637,0,12.764,4.785,12.764,15.526v33.926l6.17,0.851v1.701h-25.633v-1.701l4.041-0.851V125.39
+			c0-4.573-1.702-6.487-4.893-6.487c-3.191,0-5.213,1.383-8.297,3.19l-2.978,1.808v35.946l4.042,0.851v1.701h-24.463V160.697z"/>
+		<path d="M592.191,164.632l-18.188-50.09l-4.361-0.851v-1.701h26.484v1.701l-5.531,0.851l13.934,39.667
+			l13.295-39.667l-6.382-0.851v-1.701h13.935v1.701l-4.787,0.851l-15.422,45.836L592.191,164.632z"/>
+		<path d="M668.241,149.956c-6.808,6.807-11.913,10.315-19.996,14.038c-13.72,0-25.208-9.04-25.208-24.461
+			c0-16.483,11.807-26.374,25.74-29.139c10.849,0,19.357,6.381,19.357,19.143v4.041h-31.803c1.171,11.485,8.085,18.93,18.508,18.93
+			c4.786,0,8.402-1.488,12.443-3.828L668.241,149.956z M636.227,130.281v1.596h16.379v-4.467c0-8.826-1.701-13.826-7.657-13.826
+			C639.204,113.584,636.227,118.902,636.227,130.281z"/>
+		<path d="M674.943,160.165v-15.846h1.808l6.382,12.549c3.297,2.979,5.851,4.785,9.892,4.785
+			c5.105,0,7.87-2.977,7.87-6.168c0-4.253-2.34-5.954-7.764-9.464l-10.211-6.807c-4.254-2.871-8.296-6.275-8.296-12.868
+			c0-7.338,6.169-13.081,18.613-15.952c7.87,0,11.806,1.17,16.911,3.51v14.782h-1.809l-7.338-12.762
+			c-2.766-2.659-4.893-3.297-8.084-3.297c-3.829,0-6.488,2.34-6.488,5.849c0,3.829,2.447,5.743,7.658,9.253l10.424,6.806
+			c5.744,3.615,7.871,7.125,7.871,12.655c-0.107,7.444-5.744,13.933-18.934,17.017C686.43,164.207,679.305,162.292,674.943,160.165z
+			"/>
+		<path d="M733.549,163.994c-8.614,0-12.125-5.425-12.125-13.825v-35.201h-7.02v-1.702h7.02v-7.231l14.784-8.082
+			v15.313h13.509v1.702h-13.509v34.243c0,4.468,2.446,6.488,5.851,6.488c3.19,0,5.424-0.852,8.509-2.341l0.744,1.596
+			L733.549,163.994z"/>
+		<path d="M755.46,160.697l5.637-0.851v-44.028l-5.743,0.957l-0.213-1.808l19.039-4.042h1.702v48.921l5.637,0.851
+			v1.701H755.46V160.697z M765.139,101.993l-3.403-0.639l-0.744-7.444l1.276-5.742l9.359-0.745l3.616,0.745l0.532,6.806l-1.17,6.381
+			L765.139,101.993z"/>
+		<path d="M784.392,176.225v-2.021l12.338-8.934c-7.021-1.595-10.104-5.742-10.104-10.848v-2.232l11.061-8.614
+			c-6.594-2.659-10.848-8.082-10.848-14.889c0.105-9.678,8.188-14.89,22.548-18.292c9.572,0,16.912,4.467,19.251,11.06l4.786-11.06
+			h5.426v12.762h-9.36l-0.426,0.426c0.426,0.956,0.638,1.914,0.638,2.977c-0.105,9.998-7.764,15.102-22.441,18.718
+			c-2.766,0-5.53-0.319-7.871-1.063l-3.51,3.51c0,3.19,2.128,4.573,5.318,4.573h23.187c7.445,0,11.274,5.104,11.274,10.953
+			c0,12.125-11.912,19.144-27.973,24.992C793.112,188.241,784.392,185.689,784.392,176.225z M829.7,170.801
+			c0-3.191-1.914-5.425-6.594-5.425h-24.676c-2.341,2.128-2.872,4.574-2.872,6.701c0,4.998,5.212,7.976,14.891,7.976
+			C822.681,180.053,829.7,176.331,829.7,170.801z M815.13,128.899c0-10.21-1.809-16.271-7.553-16.271
+			c-4.36,0-6.274,4.785-6.274,14.144c0,10.21,1.809,16.271,7.658,16.271C813.321,143.043,815.13,138.258,815.13,128.899z"/>
+		<path d="M857.465,163.994c-8.403,0-15.211-4.36-15.211-13.188c0-3.935,1.276-8.295,5.85-11.592l23.507-7.125
+			v-9.571c0-5.425-0.426-8.722-6.595-8.722c-1.701,0-2.659,0.213-4.786,0.852l-2.127,13.719h-13.827v-9.252l22.123-8.721
+			c13.827,0,20.634,2.978,20.634,15.634v23.077c0,3.084,0.532,6.274,1.489,9.252l4.786-0.531l0.213,1.701l-18.932,3.829
+			l-2.554-8.722L857.465,163.994z M869.908,154.104l1.702-1.275v-19.037l-9.36,3.509c-2.658,2.341-4.147,5.425-4.147,9.891
+			c0,5.53,2.446,9.04,5.956,9.04C866.186,156.23,868.525,154.954,869.908,154.104z"/>
+		<path d="M911.604,163.994c-8.615,0-12.125-5.425-12.125-13.825v-35.201h-7.02v-1.702h7.02v-7.231l14.784-8.082
+			v15.313h13.508v1.702h-13.508v34.243c0,4.468,2.446,6.488,5.85,6.488c3.19,0,5.425-0.852,8.509-2.341l0.745,1.596L911.604,163.994
+			z"/>
+		<path d="M975.528,149.956c-6.807,6.807-11.912,10.315-19.996,14.038c-13.72,0-25.207-9.04-25.207-24.461
+			c0-16.483,11.806-26.374,25.739-29.139c10.849,0,19.358,6.381,19.358,19.143v4.041H943.62c1.17,11.485,8.084,18.93,18.507,18.93
+			c4.786,0,8.402-1.488,12.444-3.828L975.528,149.956z M943.514,130.281v1.596h16.38v-4.467c0-8.826-1.702-13.826-7.658-13.826
+			C946.491,113.584,943.514,118.902,943.514,130.281z"/>
+		<path d="M479.049,270.688l6.698-0.851v-69.312l-6.698-0.851v-1.7h58.264v20.197h-1.701l-8.081-18.284h-25.304
+			v32.529h13.29l5.104-13.287h1.808v28.383h-1.808l-5.104-13.183h-13.29v36.038h25.73l7.654-18.815h1.701v20.836h-58.264V270.688z"
+			/>
+		<path d="M558.579,273.983c-10.845,0-13.183-4.997-13.183-15.734v-32.423l-5.529,0.532v-1.702l19.244-3.508h1.701
+			v37.42c0,4.784,1.914,6.804,5.315,6.804c2.552,0,4.466-1.063,7.124-2.657l2.977-1.701v-35.188l-5.529,0.532l-0.105-1.702
+			l18.711-3.508h1.702v36.995c0,4.253,0.425,6.696,1.169,9.887l4.679-0.319l0.212,1.701l-18.605,3.721l-2.02-10.312L558.579,273.983
+			z"/>
+		<path d="M601.854,270.688l5.635-0.851v-44.224l-5.741,1.063l-0.212-1.7l18.074-4.041h1.808l0.745,17.754
+			l9.143-17.754h8.399v14.884h-13.929l-3.508,5.314v28.597l8.93,0.957v1.701h-29.344V270.688z"/>
+		<path d="M642.789,248.47c0-17.54,12.438-24.344,27.749-28.064c13.715,0,23.815,10.312,23.815,25.406
+			c0,17.541-12.334,24.557-27.855,28.172C652.994,273.983,642.789,263.672,642.789,248.47z M678.512,250.489
+			c0-18.284-5.104-27.108-11.164-27.108c-5.528,0-8.717,6.379-8.717,20.836c0,17.435,4.889,26.896,11.057,26.896
+			C675.322,271.113,678.512,264.521,678.512,250.489z"/>
+		<path d="M697.651,295.138l5.741-0.851v-68.674l-5.741,1.063l-0.213-1.7l18.181-4.041h1.701l0.744,10.206
+			l14.565-10.736c11.058,0,19.457,9.461,19.457,23.706s-5.636,25.406-23.179,29.872c-3.934,0-7.761-0.851-10.738-3.083v23.387
+			l8.612,0.851v1.701h-29.131V295.138z M735.819,249.958c0-11.694-3.189-20.305-9.781-20.305c-2.657,0-3.934,0.956-6.485,2.552
+			l-1.383,0.744v34.762c1.276,1.807,3.509,3.082,6.273,2.977C731.779,270.688,735.819,262.608,735.819,249.958z"/>
+		<path d="M802.911,259.951c-6.805,6.803-11.908,10.312-19.988,14.032c-13.715,0-25.197-9.036-25.197-24.451
+			c0-16.478,11.801-26.364,25.729-29.127c10.844,0,19.35,6.378,19.35,19.135v4.039h-31.79c1.17,11.481,8.081,18.923,18.5,18.923
+			c4.784,0,8.399-1.488,12.439-3.827L802.911,259.951z M770.909,240.283v1.596h16.373v-4.466c0-8.822-1.701-13.819-7.655-13.819
+			C773.886,223.594,770.909,228.909,770.909,240.283z"/>
+	</g>
+</g>
+
+
+
+</svg>
+
+  </footer>
+</div>
+
+<script>
+const RAW = ["Microsoft","client",[
+  ["Siemens","ofci",["MANCHETT CLEANING","Advensys engineering","Euro Site Services"]],
+  ["Schneider","ofci",[]],
+  ["Eaton","ofci",["RED BATTERY MONITORING SERVICES"]],
+  ["Anord Mardix","ofci",["Fivefour"]],
+  ["Collen Construction","gc",[
+    ["CSK",["Breffni","MTM","Wojcik","FHU Premium","LPI","Direct Strike","Newsafe","OBM","LTES","KES","Moveton","Kranbolaget","JMC","BRENDAN MEEHAN CONTROLS","MENA CONTRACTS","UAB EMC Projects"]],
+    ["Kirby",["Kirby Direct","Anord Mardix","Siemens","Mellett Electrical","ICDS","JPC","Podtrak","Anglo Europe","LTES","MSL","RNDV","Grifidon","JCM","FORTIS ASSOCIATES LIMITED","MISIBO","I.C.D.S. Construction Sweden"]],
+    ["Mercury Engineering",["Kirby OSMF","Sören Thyr AB","TV Plumbing","Mesako","Reasuras","Brodeen","HMP","IPS","White Water","Qnis","Francks","Cystral Air","Lagan Energy","LIBERTY BISHOP","UAB BSW Engineering"]],
+    ["Jones Engineering",["SW Ventilation & Insulation","GavleRor AB","Crystal Air Sweden AB","King Enviornmental Services Ltd","nVent","R.S White (White-water Treatment) Ltd","IPS COR Services","Darcy Products Ltd","Alderholmens Svets & service AB","Flaktgroup","JCI","Standard Control","Grundfos","Moveton AB","APEX GLOBAL","ASAFE GLOBAL","Euro Site Services","Silverback"]],
+    ["Jones Sprinkler",["Ingnease AB","Silverback Staffing"]],
+    ["Taksäkerhets\u00ADmontörerna",["Altitudo","AG Ställning"]],
+    ["Leonards",["Kearney Steel"]],
+    ["Sigma",["Mercury Engineering"]],
+    ["Sub-Zero",["Benbau"]],
+    "Opening Malardalen AB","Granitor","Cramo","KELDIN","ASSA Abloy","OHOB","Securitas","Arnod Madrix",
+    ["ORADEO",["ORADEO Recruitment"]],
+    "Silverback Staffing",
+    ["Midroc",["WTP Scandinavian"]],
+    ["Avtel",["Silverback Staffing","Hiland Sp"]],
+    ["Benbau",["Total Serv Isopel","S.C. Hiros-rom S.R.L"]],
+    ["Grange",["Sureclad","APR Windows"]],
+    ["Modulex",["KN Skyltmontage","Nordiska Neon Diod","Montagegruppen","Mälardalen Skylt & Dekor"]],
+    ["DVS",["Berg Villa AB","DA. Vi citta construction S.R.L","Skovronskyy Building Home","Genta Service AB"]],
+    "Selina",
+    ["Salboheds",["Adam Riv & Gräv","Confido Partner AB","GS Industri AB","Kusor Consulting AB","Luleå Kommun","Markresurserna AB","Nordsjö Grävtjänst","Peter Gunnarsson Väghyveltjänst AB","Skarins Schakt AB","Svenssons Åkeri AB","UVAB Entreprenad AB","Z Mark & Transport i Hammarstrand AB",
+      "AWEA Entreprenad AB","Dellen Gräv AB","Hällbo Entreprenad Maskiner AB","Lissettes Städ och Trädgård AB","MHJ Gräv AB","MB Gräv & Last AB","NS Maskin & Transport","PFV Bygg AB","Svensk Grund & Mark AB","Tracktech Sverige AB","W Markanläggning AB","Edlunds Schakt AB","Force Nordic AB",
+      "BEENTAB","Doma Entreprenad AB","KEF Bygg AB","Lista Makin AB","Mackes Gräv AB","Njurunda Entreprenad AB","NW NORDIC AB","PO Björke Entreprenad AB","Svensk Hemenergi","Trädgårds Anläggning AB","Westlunds Entreprenad AB","Fernströms Entreprenad AB"]],
+    "Innov8 workspace solutions"
+  ]],
+  ["Cummins","ofci",["Fidell","FiveFour","Hansson & Ekman"]],
+  ["Flakt","ofci",["Chillax AB","Scrubs Contract Services AB"]],
+  ["HDR","ofci",["DC COMMEX"]],
+  ["Honeywell","ofci",["Honeywell A/S","Honeywell Romania SR"]]
+]];
+
+const TIERS={
+  client:{one:"Client",many:"Client",c:"var(--client)"},
+  ofci:{one:"OFCI vendor",many:"OFCI vendors",c:"var(--ofci)"},
+  gc:{one:"General contractor",many:"General contractors",c:"var(--gc)"},
+  sub:{one:"Direct subcontractor",many:"Direct subcontractors",c:"var(--sub)"},
+  chain:{one:"Supply chain",many:"Supply chain",c:"var(--chain)"}
+};
+
+const all=[], byId=new Map();
+function build(item, defType, parent, depth){
+  let name,type=defType,kids=[];
+  if(typeof item==="string") name=item;
+  else if(typeof item[1]==="string"){ name=item[0]; type=item[1]; kids=item[2]||[]; }
+  else { name=item[0]; kids=item[1]||[]; }
+  const n={id:"n"+all.length,name,type,parent,depth,children:[]};
+  all.push(n); byId.set(n.id,n);
+  n.children=kids.map(k=>build(k, type==="gc"?"sub":"chain", n, depth+1));
+  return n;
+}
+const ROOT=build(RAW,"client",null,0);
+const norm=s=>s.replace(/\u00AD/g,"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const keyOf=s=>norm(s).replace(/[^a-z0-9]/g,"");
+const groups=new Map(); all.forEach(n=>{const k=keyOf(n.name); (groups.get(k)||groups.set(k,[]).get(k)).push(n);});
+const pathOf=n=>{const p=[];let a=n.parent;while(a){p.unshift(a);a=a.parent;}return p;};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* header meta + legend */
+document.getElementById("meta").textContent=`${groups.size} companies across four tiers below Microsoft. Select a company to see who works under it.`;
+document.getElementById("legend").innerHTML=["ofci","gc","sub","chain"].map(t=>{
+  const c=all.filter(n=>n.type===t).length;
+  return `<li><span class="dot" style="--c:${TIERS[t].c}"></span>${TIERS[t].many} <span>${c}</span></li>`;
+}).join("");
+
+/* state */
+const COLLEN=all.find(n=>n.type==="gc");
+let sel=[ROOT.id, COLLEN.id, COLLEN.children[0].id];
+let hit=null, lastLevels=[];
+const nav=document.getElementById("nav");
+const wide=matchMedia("(min-width: 900px)");
+
+function levels(){
+  const L=[{items:[ROOT]}];
+  for(let i=0;i<sel.length;i++){
+    const n=byId.get(sel[i]);
+    if(n && n.children.length) L.push({items:n.children,parent:n}); else break;
+  }
+  return L;
+}
+function headLabel(L,i){
+  if(i===0) return "Client";
+  const types=[...new Set(L.items.map(n=>n.type))];
+  if(types.length===1) return TIERS[types[0]].many;
+  return "Vendors & contractor";
+}
+
+function render(focusId){
+  const L=levels();
+  const firstChanged=L.findIndex((l,i)=>!lastLevels[i] || lastLevels[i]!==(l.parent?l.parent.id:"root"));
+  let html="";
+  const cols=Math.max(4,L.length);
+  for(let i=0;i<cols;i++){
+    const lv=L[i];
+    if(!lv){
+      html+= i===L.length ? `<section class="col placeholder"><div class="head">&nbsp;</div><p class="empty">${L.length===2?"Select a company to see its subcontractors and suppliers.":"Select a company with a number to see who works under it."}</p></section>` : `<section class="col" aria-hidden="true"></section>`;
+      continue;
+    }
+    const s=sel[i], isLast=i===L.length-1;
+    const cls=["col"]; if(firstChanged>-1 && i>=firstChanged && i>0) cls.push("enter");
+    html+=`<section class="${cls.join(" ")}" data-level="${i}" aria-label="${esc(headLabel(lv,i))}${lv.parent?" under "+esc(lv.parent.name):""}">`;
+    html+=`<div class="head"><span>${headLabel(lv,i)}</span>${i>0?`<span class="ct">${lv.items.length}</span>`:""}</div><ul class="list">`;
+    lv.items.forEach(n=>{
+      const has=n.children.length, isSel=n.id===s;
+      const dup=groups.get(keyOf(n.name)).filter(o=>o!==n);
+      const title=dup.length?` title="Also listed under ${esc(dup.map(o=>o.parent.name).join(", "))}"`:"";
+      const inner=`<span class="dot" style="--c:${TIERS[n.type].c}"></span><span class="nm">${esc(n.name)}</span>${has?`<span class="n">${n.children.length}</span><span class="chev" aria-hidden="true"></span>`:""}`;
+      const c=`item${isSel?" sel":""}${hit===n.id?" hit":""}${i===0?" root":""}`;
+      html+=`<li${isSel?' class="selrow"':""}>`+(has
+        ? `<button type="button" class="${c}" style="--c:${TIERS[n.type].c}" data-id="${n.id}" data-level="${i}" aria-pressed="${isSel}"${title}>${inner}</button>`
+        : `<div class="${c}" style="--c:${TIERS[n.type].c}" data-id="${n.id}"${title}>${inner}</div>`)+`</li>`;
+    });
+    html+=`</ul>`;
+    html+=`</section>`;
+  }
+  nav.innerHTML=`<div class="track"><svg class="wires" aria-hidden="true"></svg>${html}</div>`;
+  lastLevels=L.map(l=>l.parent?l.parent.id:"root");
+  nav.querySelectorAll(".item.sel, .item.hit").forEach(revealInList);
+  if(focusId){ const b=nav.querySelector(`button[data-id="${focusId}"]`); b&&b.focus({preventScroll:true}); }
+  wire();
+  updateCrumbs();
+}
+
+/* keep an item visible inside its own column without scrolling the host page */
+function revealInList(el){
+  const list=el && el.closest(".list"); if(!list || list.scrollHeight<=list.clientHeight) return;
+  const top=el.offsetTop-list.offsetTop, h=el.offsetHeight;
+  if(top<list.scrollTop) list.scrollTop=top-8;
+  else if(top+h>list.scrollTop+list.clientHeight) list.scrollTop=top+h-list.clientHeight/2;
+}
+function markOverflow(){
+  nav.querySelectorAll(".col").forEach(c=>{
+    const l=c.querySelector(".list");
+    c.classList.toggle("over", !!l && l.scrollHeight-l.scrollTop-l.clientHeight>4);
+  });
+}
+function wire(){
+  markOverflow();
+  const svg=nav.querySelector(".wires");
+  const box=nav.querySelector(".track").getBoundingClientRect(); let d="", on="";
+  const cols=[...nav.querySelectorAll(".col")];
+  const mid=r=>r.top+r.height/2-box.top;
+  for(let i=0;i<cols.length-1;i++){
+    const selEl=cols[i].querySelector(".item.sel"), nextList=cols[i+1].querySelector(".list");
+    if(!selEl||!nextList) continue;
+    const next=nextList.querySelectorAll(".item"); if(!next.length) continue;
+    const L1=selEl.closest(".list").getBoundingClientRect(), L2=nextList.getBoundingClientRect();
+    const lo1=L1.top-box.top+6, hi1=L1.bottom-box.top-6, lo2=L2.top-box.top+6, hi2=L2.bottom-box.top-6;
+    const a=selEl.getBoundingClientRect();
+    const sx=a.right-box.left, sy=Math.max(lo1,Math.min(hi1,mid(a)));
+    const nx=L2.left-box.left, mx=(sx+nx)/2;
+    const all=[...next].map(e=>mid(e.getBoundingClientRect()));
+    const ys=all.filter(y=>y>=lo2 && y<=hi2);
+    const top=Math.min(sy, ys.length?ys[0]:lo2), bot=Math.max(sy, all[all.length-1]>hi2?hi2:(ys.length?ys[ys.length-1]:lo2));
+    on+=`M${sx+4},${sy}H${mx}`;
+    d+=`M${mx},${top}V${bot}`;
+    ys.forEach(y=>d+=`M${mx},${y}H${nx-2}`);
+  }
+  svg.innerHTML=`<path d="${d}"/><path class="on" d="${on}"/>`;
+}
+let raf=0;
+nav.addEventListener("scroll",()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ wire(); updateCrumbs(); }); },true);
+
+/* phones: back button + tappable trail */
+const back=document.getElementById("back"), trail=document.getElementById("trail");
+function currentLevel(){
+  let cur=0; const x=nav.scrollLeft+60;
+  nav.querySelectorAll(".col[data-level]").forEach(c=>{ if(c.offsetLeft<=x) cur=+c.dataset.level; });
+  return cur;
+}
+let crumbKey="";
+function updateCrumbs(){
+  if(wide.matches) return;
+  const cur=currentLevel(), key=sel.join()+"|"+cur;
+  back.disabled = cur===0 && nav.scrollLeft<4;
+  if(key===crumbKey) return; crumbKey=key;
+  trail.innerHTML=sel.map((id,i)=>`<li><button type="button" data-crumb="${i}" aria-current="${i===Math.min(cur,sel.length-1)}">${esc(byId.get(id).name)}</button></li>`).join("");
+  const a=trail.querySelector('[aria-current="true"]'); if(a) trail.scrollLeft=a.parentNode.offsetLeft-trail.offsetLeft-40;
+}
+back.addEventListener("click",()=>slideTo(Math.max(0,currentLevel()-1)));
+trail.addEventListener("click",e=>{ const b=e.target.closest("[data-crumb]"); if(b) slideTo(+b.dataset.crumb); });
+
+nav.addEventListener("click",e=>{
+  const b=e.target.closest("button.item"); if(!b) return;
+  const i=+b.dataset.level, id=b.dataset.id;
+  hit=null;
+  if(sel[i]===id && i>0){ sel=sel.slice(0,i); }
+  else { sel=sel.slice(0,i); sel[i]=id; }
+  render(id);
+  slideTo(sel.length>i ? i+1 : i);
+});
+/* phones: bring the next column into view, leaving a sliver of the chosen one for context */
+function slideTo(level){
+  if(wide.matches) return;
+  const col=nav.querySelector(`.col[data-level="${level}"]`) || nav.querySelector(".col .empty")?.closest(".col");
+  if(!col) return;
+  const left=level===0 ? 0 : Math.max(0, col.offsetLeft-44);
+  nav.scrollTo({left, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+new ResizeObserver(()=>wire()).observe(nav);
+wide.addEventListener("change",()=>render());
+document.fonts && document.fonts.ready.then(wire);
+
+/* search */
+const q=document.getElementById("q"), res=document.getElementById("results");
+function showResults(){
+  const s=norm(q.value.trim());
+  if(s.length<2){ res.hidden=true; return; }
+  const m=all.filter(n=>norm(n.name).includes(s)).slice(0,12);
+  res.innerHTML = m.length ? m.map(n=>`<li><button type="button" data-go="${n.id}">${esc(n.name)}<small>${esc(pathOf(n).map(p=>p.name).join(" › ")||"Client")}</small></button></li>`).join("")
+                           : `<li class="none">No company matches “${esc(q.value.trim())}”</li>`;
+  res.hidden=false;
+}
+function go(id){
+  const n=byId.get(id), p=[...pathOf(n),n];
+  sel=p.filter(x=>x.children.length).map(x=>x.id);
+  hit=n.id; res.hidden=true;
+  render();
+  slideTo(n.depth);
+  const el=nav.querySelector(`[data-id="${id}"]`);
+  if(el && el.tagName==="BUTTON") el.focus({preventScroll:true});
+}
+q.addEventListener("input",showResults);
+q.addEventListener("focus",showResults);
+q.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){ const f=res.querySelector("[data-go]"); if(f){ e.preventDefault(); go(f.dataset.go); } }
+  if(e.key==="Escape"){ res.hidden=true; }
+  if(e.key==="ArrowDown"){ const f=res.querySelector("[data-go]"); if(f){ e.preventDefault(); f.focus(); } }
+});
+res.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b) go(b.dataset.go); });
+res.addEventListener("keydown",e=>{
+  const bs=[...res.querySelectorAll("[data-go]")], i=bs.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"&&i<bs.length-1){e.preventDefault();bs[i+1].focus();}
+  if(e.key==="ArrowUp"){e.preventDefault(); i>0?bs[i-1].focus():q.focus();}
+  if(e.key==="Escape"){res.hidden=true;q.focus();}
+});
+document.addEventListener("click",e=>{ if(!e.target.closest(".search")) res.hidden=true; });
+
+render();
+</script>
+
+</body>
+</html>
